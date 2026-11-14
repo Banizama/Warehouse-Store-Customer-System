@@ -9,18 +9,18 @@ namespace Warehouse.ProgramEntities.Items
 {
     public class ElectronicItem : Item
     {
-        private int _itemWaranty;
-        public int ItemWaranty
+        private int _itemWarranty;
+        public int ItemWarranty
         {
             get
             {
-                return _itemWaranty;
+                return _itemWarranty;
             }
             set
             {
                 if (value < 0)
-                    _itemWaranty = 0;
-                else _itemWaranty = value;
+                    _itemWarranty = 0;
+                else _itemWarranty = value;
             }
         }
         [SetsRequiredMembers]
@@ -28,7 +28,7 @@ namespace Warehouse.ProgramEntities.Items
         public ElectronicItem(string itemTitle, string itemDescription, decimal itemPrice, int warehouseId, int itemWaranty)
                             : base(itemTitle, itemDescription, itemPrice, warehouseId)
         {
-            ItemWaranty = itemWaranty;
+            ItemWarranty = itemWaranty;
         }
     }
 }

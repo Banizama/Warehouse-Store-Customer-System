@@ -41,16 +41,5 @@ namespace Warehouse.ProgramEntities.Items
         }
     }
 
-    public class FoodProduct : Item
-    {
-        public DateTime ExpirationDate { get; set; }
-        public string Ingredients { get; set; }
-
-        [SetsRequiredMembers]
-        public FoodProduct(string itemTitle, string itemDescription, decimal itemPrice, int warehouseId, DateTime expirationDate, string ingredients) : base(itemTitle, itemDescription, itemPrice, warehouseId)
-        {   
-            ExpirationDate = expirationDate;
-            Ingredients = ingredients;
-        }
-    }
+   
 }
