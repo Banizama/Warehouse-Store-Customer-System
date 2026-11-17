@@ -1,19 +1,20 @@
 ﻿using Microsoft.Data.SqlClient;
 using Warehouse.ProgramEntities;
 using System.Data;
+using Warehouse.Interfaces;
 
 namespace Warehouse.ProgramRepositories
 {
-    public class StoreRepository
+    public class StoreRepository 
     {
         private readonly IDBConnection _connection;
-        private readonly IMessage _message;
+        private readonly IOutput _output;
         private readonly ItemSQL _itemRepository;
 
-        public StoreRepository(IDBConnection connection, IMessage message, ItemSQL itemRepository)
+        public StoreRepository(IDBConnection connection, IOutput output, ItemSQL itemRepository)
         {
             _connection = connection;
-            _message = message;
+            _output = output;
             _itemRepository = itemRepository;
         }
 

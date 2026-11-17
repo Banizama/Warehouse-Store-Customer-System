@@ -3,6 +3,7 @@ using Warehouse.ProgramRepositories;
 using System.Data;
 using Warehouse.ProgramEntities;
 using System.Reflection.Metadata.Ecma335;
+using Warehouse.Interfaces;
 
 
 namespace Warehouse.ProgramManagers
@@ -11,13 +12,13 @@ namespace Warehouse.ProgramManagers
     {
         private readonly UserRepository _userRepository;
         private readonly IDBConnection _connection;
-        private readonly IMessage _message;
+        private readonly IOutput _output;
 
-        public AuthManager(UserRepository userRepository, IDBConnection connection, IMessage message)
+        public AuthManager(UserRepository userRepository, IDBConnection connection, IOutput output)
         {
             _userRepository = userRepository;
             _connection = connection;
-            _message = message;
+            _output = output;
         }
 
         public User? RegisterUser(string user_name, string user_email, string user_password, string user_role = "Buyer")

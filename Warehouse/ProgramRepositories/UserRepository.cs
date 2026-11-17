@@ -1,5 +1,6 @@
 ﻿using Microsoft.Data.SqlClient;
 using System.Data;
+using Warehouse.Interfaces;
 using Warehouse.ProgramEntities;
 
 namespace Warehouse.ProgramRepositories
@@ -7,12 +8,12 @@ namespace Warehouse.ProgramRepositories
     public class UserRepository
     {
         private readonly IDBConnection _connectionString;
-        private readonly IMessage _message;
+        private readonly IOutput _output;
 
-        public UserRepository(IDBConnection connection, IMessage message)
+        public UserRepository(IDBConnection connection, IOutput output)
         {
             _connectionString = connection;
-            _message = message;
+            _output = output;
         }
         public List<User> GetAllUsersList()
         {
@@ -75,7 +76,7 @@ namespace Warehouse.ProgramRepositories
                 SqlCommand command = new SqlCommand(selectProcedure, connection);
                 command.CommandType = CommandType.StoredProcedure;
                 SqlDataReader reader = command.ExecuteReader();
-                if (!reader.HasRows) { _message.Print("The Users table is EMPTY"); }
+                if (!reader.HasRows) { _output.Write("The Users table is EMPTY"); }
                 else
                 {
                     Console.Write($" {reader.GetName(0),-7} |");

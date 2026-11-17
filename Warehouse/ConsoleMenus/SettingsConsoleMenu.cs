@@ -12,13 +12,13 @@ namespace Warehouse.ConsoleMenus
 {
     class SettingsConsoleMenu : IMenu
     {
-        private readonly IMessage _message;
+        private readonly IOutput _message;
         private readonly User _user;
         private readonly UserRepository _userRepository;
         private readonly ProgramInputManager _inputManager;
         private readonly ConsoleMenu _consoleMenu;
 
-        public SettingsConsoleMenu(User user, IMessage message, UserRepository userRepository, ProgramInputManager inputManager, ConsoleMenu consoleMenu)
+        public SettingsConsoleMenu(User user, IOutput message, UserRepository userRepository, ProgramInputManager inputManager, ConsoleMenu consoleMenu)
         {
             _message = message;
             _user = user;
@@ -29,7 +29,7 @@ namespace Warehouse.ConsoleMenus
 
         public IMenu? Show()
         {
-            _message.Print("==========| Settings Menu |==========");
+            _message.WriteLine("==========| Settings Menu |==========");
             //_inputManager.ArrowControls("");
             return  null;
         }

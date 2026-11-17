@@ -1,4 +1,5 @@
 ﻿using ProgramConsoleMenu;
+using Warehouse.Enums;
 using Warehouse.Interfaces;
 using Warehouse.ProgramEntities;
 using Warehouse.ProgramManagers;
@@ -8,56 +9,56 @@ namespace Warehouse.ConsoleMenus
 {
     class RegisterConsoleMenu : IMenu
     {
-        private readonly IMessage _message;
+        private readonly IOutput _output;
         private readonly AuthManager _authManager;
         private readonly ConsoleMenu _consoleMenu;
 
-        public RegisterConsoleMenu(IMessage message, AuthManager authManager, ConsoleMenu consoleMenu)
+        public RegisterConsoleMenu(IOutput message, AuthManager authManager, ConsoleMenu consoleMenu)
         {
-            _message = message;
+            _output = message;
             _authManager = authManager;
             _consoleMenu = consoleMenu;
         }
 
         public IMenu? Show()
         {
-            _message.Clear();
+            _output.Clear();
 
             bool isSuccess = false;
             User? user = null;
 
-            _message.Print("==========| Register Your Account |==========");
+            _output.WriteLine("==========| Register Your Account |==========");
 
-            _message.Print();
+            _output.Write("");
 
             Console.ForegroundColor = ConsoleColor.DarkGray;
-            _message.PrintAndStay("Leave all fields empty if you already have account and want to ");
+            _output.Write("Leave all fields empty if you already have account and want to ");
             Console.ResetColor();
 
             Console.ForegroundColor = ConsoleColor.DarkRed;
-            _message.Print("Log In");
+            _output.WriteLine("Log In");
             Console.ResetColor();
 
 
             while (!isSuccess)
             {
-                _message.Print();
+                _output.Write("");
 
-                _message.PrintAndStay("Type your username: ");
-                string? username = _message.Input();
+                _output.Write("Type your username: ");
+                string? username = _output.Input();
 
-                _message.PrintAndStay("Type your email: ");
-                string? email = _message.Input();
+                _output.Write("Type your email: ");
+                string? email = _output.Input();
 
-                _message.PrintAndStay("Type your password: ");
-                string? password = _message.Input();
+                _output.Write("Type your password: ");
+                string? password = _output.Input();
                 if (string.IsNullOrEmpty(username) && string.IsNullOrEmpty(email) && string.IsNullOrEmpty(password))
                 {
                     return _consoleMenu.CreateConsoleMenu(ConsoleMenusType.LoginConsoleMenu);
                 }
                 else if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password))
                 {
-                    _message.Print("Please either fill all of the fields or leave all of them empty");
+                    _output.WriteLine("Please either fill all of the fields or leave all of them empty");
                 }
                 else
                 {
@@ -72,10 +73,11 @@ namespace Warehouse.ConsoleMenus
             }
             else
             {
-                Console.ForegroundColor = ConsoleColor.Red;
-                _message.Print("Such user already exists");
-                _message.Print("Press any key to try again");
-                Console.ResetColor();
+                if (_output is IColoredConsoleOutput coloredConsoleOutput)
+                {
+                    coloredConsoleOutput.WriteBadText("Such user already exists");
+                    coloredConsoleOutput.WriteBadText("Press any key to try again");
+                }
                 Console.ReadKey(true);
                 return this;
             }

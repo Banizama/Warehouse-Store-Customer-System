@@ -1,5 +1,6 @@
 ﻿using Microsoft.Win32;
 using ProgramConsoleMenu;
+using Warehouse.Enums;
 using Warehouse.Interfaces;
 using Warehouse.ProgramEntities;
 using Warehouse.ProgramManagers;
@@ -10,43 +11,43 @@ namespace Warehouse.ConsoleMenus
 {
     class LoginConsoleMenu : IMenu
     {
-        private readonly IMessage _manager;
+        private readonly IOutput _output;
         private readonly AuthManager _authManager;
         private readonly ConsoleMenu _consoleMenu;
 
-        public LoginConsoleMenu(IMessage manager, AuthManager authManager, ConsoleMenu consoleMenu)
+        public LoginConsoleMenu(IOutput manager, AuthManager authManager, ConsoleMenu consoleMenu)
         { 
-            _manager = manager;
+            _output = manager;
             _authManager = authManager;
             _consoleMenu = consoleMenu;
         }
 
         public IMenu? Show()
         {
-            _manager.Clear();
+            _output.Clear();
 
-            _manager.Print("==========| Log In Your Account |==========");
+            _output.WriteLine("==========| Log In Your Account |==========");
 
-            _manager.Print();
+            _output.Write("");
             
             Console.ForegroundColor = ConsoleColor.DarkGray;
-            _manager.PrintAndStay("Leave all fields empty if you do not have an account and want to "); 
+            _output.Write("Leave all fields empty if you do not have an account and want to "); 
             Console.ResetColor();
             
             Console.ForegroundColor = ConsoleColor.DarkRed;
-            _manager.Print("Register");
+            _output.WriteLine("Register");
             Console.ResetColor();
             
             bool isSuccess = false;
             User? user = null;
             while (!isSuccess)
             {
-                _manager.Print();
+                _output.Write("");
 
-                _manager.PrintAndStay("Type your username: ");
+                _output.Write("Type your username: ");
                 string? username = Console.ReadLine();
 
-                _manager.PrintAndStay("Type your password: ");
+                _output.Write("Type your password: ");
                 string? password = Console.ReadLine();
 
                 if (string.IsNullOrEmpty(username) && string.IsNullOrEmpty(password))
@@ -55,14 +56,14 @@ namespace Warehouse.ConsoleMenus
                 }
                 else if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
                 {
-                    _manager.Print("Please either fill all of the fields or leave all of them empty");
+                    _output.WriteLine("Please either fill all of the fields or leave all of them empty");
                 }
                 else
                 {
                     user = _authManager.VerifyUser(username, password);
                     if (user == null)
                     {
-                        _manager.Print("Such user has not been found");
+                        _output.WriteLine("Such user has not been found");
                     }
                     else
                     {
@@ -72,7 +73,7 @@ namespace Warehouse.ConsoleMenus
             }
             if (user != null)
             {
-                _manager.Clear();
+                _output.Clear();
                 _consoleMenu.User = user;
                 return _consoleMenu.CreateConsoleMenu(ConsoleMenusType.UserConsoleMenu);
             }

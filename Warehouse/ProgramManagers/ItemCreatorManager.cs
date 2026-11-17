@@ -1,4 +1,6 @@
-﻿using Warehouse.ProgramEntities.Items;
+﻿using Warehouse.Enums;
+using Warehouse.Interfaces;
+using Warehouse.ProgramEntities.Items;
 using Warehouse.ProgramRepositories;
 
 namespace Warehouse.ProgramManagers
@@ -7,46 +9,89 @@ namespace Warehouse.ProgramManagers
     {
         private readonly ProgramInputManager _inputManager;
         private readonly ItemSQL _item;
+        private readonly IOutput _output;
 
-        public ItemCreatorManager(ProgramInputManager inputManager, ItemSQL item)
+        public ItemCreatorManager(ProgramInputManager inputManager, ItemSQL item, IOutput output)
         {
             _inputManager = inputManager;
             _item = item;
+            _output = output;
         }
 
+        private (string, string, decimal, int) CreateItem()
+        {
+            string title = _inputManager.StringValueInput("Type title for item: ");
 
+            string description = _inputManager.StringValueInput("Type description for item: ");
+
+            decimal price = _inputManager.DecimalValueInput("Type price for item: ");
+
+            int warehouseId = _inputManager.IntValueInput("Type warehouse ID for item: ");
+
+            return (title, description, price, warehouseId);
+        }
 
         public void CreateElectronicItem()
         {
-            string title = _inputManager.StringValueInput("Type title for item: ");
+            int warranty = 0;
+            while (true)
+            {
+                warranty = _inputManager.IntValueInput("Type warranty for item: ");
+                if (warranty < 0)
+                    _output.WriteLine("Warranty cannot be less than 0");
+                else break;
+            }
+            var item = CreateItem();
 
-            string description = _inputManager.StringValueInput("Type description for item: ");
-
-            decimal price = _inputManager.DecimalValueInput("Type price for item: ");
-
-            int warehouseId = _inputManager.IntValueInput("Type warehouse ID for item: ");
-
-            int warranty = _inputManager.IntValueInput("Type warranty for item: ");
-
-
-            _item.InsertElectronicItem(new ElectronicItem(title, description, price, warehouseId, warranty));
+            _item.InsertItemWithTransaction(new ElectronicItem(item.Item1, item.Item2, item.Item3, item.Item4, warranty), ItemType.Electronic);
         }
 
-        internal void CreateFoodItem()
+        public void CreateFoodItem()
         {
-            string title = _inputManager.StringValueInput("Type title for item: ");
-
-            string description = _inputManager.StringValueInput("Type description for item: ");
-
-            decimal price = _inputManager.DecimalValueInput("Type price for item: ");
-
-            int warehouseId = _inputManager.IntValueInput("Type warehouse ID for item: ");
-
             string ingredients = _inputManager.StringValueInput("Type ingredients for item: ");
 
-            DateTime expirationDate = _inputManager.DateTimeValueInput("Type expiration date(example: yyyy-mm-dd or dd.mm.yyyy): ");
+            DateTime expirationDate = _inputManager.DateTimeValueInput("Type expiration date(\"yyyy-MM-dd\", \"dd.MM.yyyy\", \"dd/MM/yyyy\"): ");
 
-            _item.In
+            var item = CreateItem();
+
+            _item.InsertItemWithTransaction(new FoodProductItem(item.Item1, item.Item2, item.Item3, item.Item4, expirationDate, ingredients), ItemType.Food);
         }
+
+        public void CreateFurnitureItem()
+        {
+            int width = 0;
+            int length = 0;
+            int depth = 0;
+            while (true)
+            {
+                width = _inputManager.IntValueInput("Type furniture width: ");
+
+                if (width < 0)
+                    _output.WriteLine("Width cannot be less than 0");
+                else break;
+            }
+            while (true)
+            {
+                length = _inputManager.IntValueInput("Type furniture length: ");
+
+                if (length < 0)
+                    _output.WriteLine("Length cannot be less than 0");
+                else break;
+            }
+            while (true)
+            {
+                depth = _inputManager.IntValueInput("Type furniture depth: ");
+
+                if (depth < 0)
+                    _output.WriteLine("Depth cannot be less than 0");
+                else break;
+            }
+                var item = CreateItem();
+                 _item.InsertItemWithTransaction(new FurnitureItem(item.Item1, item.Item2, item.Item3, item.Item4, width, length, depth), ItemType.Furniture);
+
+
+        }
+
     }
 }
+

@@ -1,19 +1,20 @@
 ﻿using Microsoft.Data.SqlClient;
 using System.Data;
+using Warehouse.Interfaces;
 
 namespace Warehouse.ProgramRepositories
 {
     class WarehouseSQL
     {
         private readonly IDBConnection _connectionString;
-        private readonly IMessage _message;
+        private readonly IOutput _message;
         
         // 1. insertWarehouse
 
-        public WarehouseSQL(IDBConnection connectionString, IMessage message)
+        public WarehouseSQL(IDBConnection connectionString, IOutput output)
         {
             _connectionString = connectionString;
-            _message = message;
+            _message = output;
         }
 
         //public void GetAllWarehouseItems()

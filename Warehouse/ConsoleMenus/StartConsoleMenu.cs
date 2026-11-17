@@ -1,6 +1,7 @@
 ﻿
 
 using System.Xml.Serialization;
+using Warehouse.Enums;
 using Warehouse.Interfaces;
 using Warehouse.ProgramManagers;
 
@@ -8,12 +9,12 @@ namespace Warehouse.ConsoleMenus
 {
     class StartConsoleMenu : IMenu
     {
-        private readonly IMessage _message;
+        private readonly IOutput _message;
         private readonly AuthManager _authManager;
         private readonly ProgramInputManager _inputManager;
         private readonly ConsoleMenu _consoleMenu;
 
-        public StartConsoleMenu(IMessage message, AuthManager authManager, ProgramInputManager inputManager, ConsoleMenu consoleMenu)
+        public StartConsoleMenu(IOutput message, AuthManager authManager, ProgramInputManager inputManager, ConsoleMenu consoleMenu)
         {
             _message = message;
             _authManager = authManager;

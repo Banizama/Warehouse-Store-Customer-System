@@ -30,7 +30,7 @@ namespace Warehouse.ProgramEntities.Items
         }
 
         private int _furnitureLength;
-        public int FurnitureLength
+        public int FurnitureHeight
         {
             get
             {
@@ -70,8 +70,9 @@ namespace Warehouse.ProgramEntities.Items
             : base(itemTitle, itemDescription, itemPrice, warehouseId)
         {
             FurnitureWidth = furnitureWidth;
-            FurnitureLength = furnitureLength;
+            FurnitureHeight = furnitureLength;
             FurnitureDepth = furnitureDepth;
         }
+
     }
 }

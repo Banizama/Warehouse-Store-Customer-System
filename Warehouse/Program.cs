@@ -1,5 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using System.Security.Cryptography.X509Certificates;
 using Warehouse.ConsoleMenus;
+using Warehouse.Enums;
 using Warehouse.Interfaces;
 using Warehouse.ProgramManagers;
 using Warehouse.ProgramRepositories;
@@ -11,27 +13,36 @@ class Program
     {
         string connectionString = "Server=comp\\SQLEXPRESS;Database=WarehouseSimulation;Trusted_Connection=True;TrustServerCertificate=True;";
 
-        IDBConnection manager = new ConnectionManager(connectionString);
-        IMessage message = new OIManager();
+        IOutput output = new ConsoleOutputManager();
+        IDBConnection manager = new ConnectionManager(connectionString, output);
 
-        WarehouseSQL warehouse = new WarehouseSQL(manager, message);
-        ItemSQL item = new ItemSQL(manager, message);
-        UserRepository userRepository = new UserRepository(manager, message);
-        StoreRepository store = new StoreRepository(manager, message, item);
-        AuthManager authManager = new AuthManager(userRepository, manager, message);
-        ProgramInputManager inputManager = new ProgramInputManager(message);
-        ConsoleMenu consoleMenu = new ConsoleMenu(message, authManager, userRepository, inputManager, store, item);
+        WarehouseSQL warehouse = new WarehouseSQL(manager, output);
+        ItemSQL item = new ItemSQL(manager, output);
+        UserRepository userRepository = new UserRepository(manager, output);
+        StoreRepository store = new StoreRepository(manager, output, item);
+        AuthManager authManager = new AuthManager(userRepository, manager, output);
+        ProgramInputManager inputManager = new ProgramInputManager(output);
+        ItemCreatorManager itemCreatorManager = new ItemCreatorManager(inputManager, item, output);
+        ConsoleMenu consoleMenu = new ConsoleMenu(output, authManager, userRepository, inputManager, store, item, itemCreatorManager);
         var services = new ServiceCollection();
         services.AddTransient<ProgramInputManager>();
-        
 
-        IMenu? currentConsoleMenu = consoleMenu.CreateConsoleMenu(Warehouse.ConsoleMenusType.StartConsoleMenu);
+
+        IMenu? currentConsoleMenu = consoleMenu.CreateConsoleMenu(ConsoleMenusType.StartConsoleMenu);
         Console.WriteLine(currentConsoleMenu == null ? "Null" : "Not null");
-        while (currentConsoleMenu != null)
+        try
         {
-            currentConsoleMenu = currentConsoleMenu.Show();
+            while (currentConsoleMenu != null)
+            {
+                currentConsoleMenu = currentConsoleMenu.Show();
+            }
         }
+        catch (Exception ex)
+        {
 
-        
+            output.WriteLine($"{ex.Message}");
+
+
+        }
     }
 }
