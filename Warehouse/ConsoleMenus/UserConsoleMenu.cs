@@ -1,4 +1,6 @@
-﻿using Warehouse.ConsoleMenus;
+﻿using System.Security.AccessControl;
+using Warehouse;
+using Warehouse.ConsoleMenus;
 using Warehouse.Interfaces;
 using Warehouse.ProgramEntities;
 using Warehouse.ProgramEntities.Items;
@@ -10,55 +12,61 @@ namespace ProgramConsoleMenu
     class UserConsoleMenu : IMenu
     {
         //private UserRepository _userRepository;
-        private readonly IMessage _message;
+        private readonly IOutput _output;
         private readonly User _user;
         private readonly ProgramInputManager _inputManager;
         private readonly ConsoleMenu _consoleMenu;
         private readonly StoreRepository _storeRepository;
         private readonly ItemSQL _item;
+        private readonly ItemCreatorManager _itemCreatorManager;
 
-        public UserConsoleMenu(IMessage message, User user, ProgramInputManager inputManager, ConsoleMenu consoleMenu, StoreRepository storeRepository, ItemSQL item)
+        public UserConsoleMenu(IOutput output, User user, ProgramInputManager inputManager, ConsoleMenu consoleMenu, StoreRepository storeRepository, ItemSQL item, ItemCreatorManager itemCreatorManager)
         { 
-            _message = message;
+            _output = output;
             _user = user;
             _inputManager = inputManager;
             _consoleMenu = consoleMenu;
             _storeRepository = storeRepository;
             _item = item;
+            _itemCreatorManager = itemCreatorManager;
         }
 
 
         public IMenu? Show()
         {
-            _message.Clear();
+            _output.Clear();
 
-            _message.Print("==========| Your Personal Menu |==========");
-            _message.Print();
-            _message.Print($"Your personal ID: {_user.Id}");
-            _message.Print($"Your username: {_user.Username}");
-            _message.Print($"Your e-mail: {_user.Email}");
-            _message.Print();
+            _output.WriteLine("==========| Your Personal Menu |==========");
+            //_output.Write();
+            _output.WriteLine($"Your personal ID: {_user.Id}");
+            _output.WriteLine($"Your username: {_user.Username}");
+            _output.WriteLine($"Your e-mail: {_user.Email}");
+            //_output.Write();
             Store? store = _user.StoreId is int storeId ? _storeRepository.GetStoreByShopId(storeId) : null;
             if (_user.Role == "Worker")
             {
                 if (store is Store userStore)
-                    _message.Print($"Your shop is: {userStore.StoreName}");
-                else _message.Print("You don`t have a linked store");
+                    _output.WriteLine($"Your shop is: {userStore.StoreName}");
+                else _output.WriteLine("You don`t have a linked store");
+
+                int optionIndex = _inputManager.ArrowControls("====| Choose item type |====", ["Food", "Electronic", "Furniture"]);
+
+                    switch (optionIndex)
+                    {
+                        case 0:
+                            _itemCreatorManager.CreateFoodItem();
+                            break;
+                        case 1:
+                            _itemCreatorManager.CreateElectronicItem();
+                            break;
+                        case 2:
+                            _itemCreatorManager.CreateFurnitureItem();
+                            break;
+                    }
+                return null;
 
 
-                string title = _inputManager.StringValueInput("title");
-
-                string description = _inputManager.StringValueInput("description");
                 
-                decimal price = _inputManager.DecimalValueInput("price");
-                
-                int warehouseId = _inputManager.IntValueInput("warehouse ID");
-                
-                int waranty = _inputManager.IntValueInput("warenty");
-
-                ElectronicItem item = new ElectronicItem(title, description, price, warehouseId, waranty);
-
-                _item.InsertElectronicItem(item);
             }
 
             //_inputManager.ArrowControls("")
