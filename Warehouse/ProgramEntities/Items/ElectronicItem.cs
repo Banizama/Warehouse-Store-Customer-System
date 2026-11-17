@@ -19,7 +19,10 @@ namespace Warehouse.ProgramEntities.Items
             set
             {
                 if (value < 0)
+                {
                     _itemWarranty = 0;
+                    throw new ArgumentException("Warranty cannot be less than 0");
+                }
                 else _itemWarranty = value;
             }
         }

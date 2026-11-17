@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Warehouse.ProgramEntities.Items
 {
-    public abstract class Item
+    public abstract class Item : IComparable<Item>
     {
 
         public int ItemId { get; set; }
@@ -23,12 +23,15 @@ namespace Warehouse.ProgramEntities.Items
             set
             {
                 if (value < 0)
+                {
                     _itemPrice = 0;
+                    throw new ArgumentException("Price cannot be less than 0");
+                }
                 else _itemPrice = value;
             }
         }
         public int WarehouseId { get; set; }
-        public string ItemType { get; set; }
+        public required string ItemType { get; set; }
 
         [SetsRequiredMembers]
         protected Item(string itemTitle, string itemDescription, decimal itemPrice, int warehouseId)
@@ -38,6 +41,11 @@ namespace Warehouse.ProgramEntities.Items
             ItemDescription = itemDescription;
             ItemPrice = itemPrice;
             WarehouseId = warehouseId;
+        }
+
+        public int CompareTo(Item? other)
+        {
+            throw new NotImplementedException();
         }
     }
 

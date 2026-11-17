@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text;
@@ -19,7 +20,11 @@ namespace Warehouse.ProgramEntities.Items
             set
             {
                 if (value < 0)
+                {
                     _furnitureWidth = 0;
+                    throw new ArgumentException("Width cannot be less than 0");
+                }
+
                 else _furnitureWidth = value;
             }
         }
@@ -34,7 +39,11 @@ namespace Warehouse.ProgramEntities.Items
             set
             {
                 if (value < 0)
+                {
                     _furnitureLength = 0;
+                    throw new ArgumentException("Length cannot be less than 0");
+                }
+
                 else _furnitureLength = value;
             }
         }
@@ -49,7 +58,10 @@ namespace Warehouse.ProgramEntities.Items
             set
             {
                 if (value < 0)
+                {
                     _furnitureDepth = 0;
+                    throw new ArgumentException("Depth cannot be less than 0");
+                }
                 else _furnitureDepth = value;
             }
         }
