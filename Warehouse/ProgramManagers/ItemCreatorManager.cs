@@ -18,7 +18,7 @@ namespace Warehouse.ProgramManagers
             _output = output;
         }
 
-        private (string, string, decimal, int) ReadItemData()
+        private (string, string, decimal, int, int?) ReadItemData()
         {
             string title = _inputManager.StringValueInput("Type title for item: ");
 
@@ -28,7 +28,11 @@ namespace Warehouse.ProgramManagers
 
             int warehouseId = _inputManager.IntValueInput("Type warehouse ID for item: ");
 
-            return (title, description, price, warehouseId);
+            int rawStoreId = _inputManager.IntValueInput("Type store ID for item(press Enter to omit this part): ");
+
+            int? storeId = rawStoreId == -1 ? null : rawStoreId;
+
+            return (title, description, price, warehouseId, storeId);
         }
 
         public void ReadElectronicItemData()
@@ -44,7 +48,7 @@ namespace Warehouse.ProgramManagers
                 else break;
             }
 
-            _item.InsertItemWithTransaction(new ElectronicItem(item.Item1, item.Item2, item.Item3, item.Item4, warranty), ItemType.Electronic);
+            _item.InsertItemWithTransaction(new ElectronicItem(item.Item1, item.Item2, item.Item3, item.Item4, warranty, item.Item5), ItemType.Electronic);
         }
 
         public void ReadFoodItemData()
@@ -56,7 +60,7 @@ namespace Warehouse.ProgramManagers
             DateTime expirationDate = _inputManager.DateTimeValueInput("Type expiration date(\"yyyy-MM-dd\", \"dd.MM.yyyy\", \"dd/MM/yyyy\"): ");
 
 
-            _item.InsertItemWithTransaction(new FoodProductItem(item.Item1, item.Item2, item.Item3, item.Item4, expirationDate, ingredients), ItemType.Food);
+            _item.InsertItemWithTransaction(new FoodProductItem(item.Item1, item.Item2, item.Item3, item.Item4, expirationDate, ingredients, item.Item5), ItemType.Food);
         }
 
         public void ReadFurnitureItemData()
@@ -90,7 +94,7 @@ namespace Warehouse.ProgramManagers
                     _output.WriteLine("Depth cannot be less than 0");
                 else break;
             }
-                 _item.InsertItemWithTransaction(new FurnitureItem(item.Item1, item.Item2, item.Item3, item.Item4, width, length, depth), ItemType.Furniture);
+                 _item.InsertItemWithTransaction(new FurnitureItem(item.Item1, item.Item2, item.Item3, item.Item4, width, length, depth, item.Item5), ItemType.Furniture);
 
 
         }
