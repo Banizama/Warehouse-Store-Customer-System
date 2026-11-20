@@ -4,6 +4,7 @@ using System.Reflection.PortableExecutable;
 using Warehouse.Enums;
 using Warehouse.Interfaces;
 using Warehouse.ProgramEntities.Items;
+using Warehouse.ProgramManagers;
 
 namespace Warehouse.ProgramRepositories
 {
@@ -44,6 +45,27 @@ namespace Warehouse.ProgramRepositories
                 WriteLineItemsTable(reader);
             }
         }
+        public int InsertItemPart(SqlCommand command, Item item, string item_type)
+        {
+             command.CommandText = "insert into AllItems.Items (" +
+                                   "item_title, item_description, item_price, warehouse_id, item_type)" +
+                                   "values (@item_title, @item_description, @item_price, @warehouse_id, @item_type); " +
+                                   "select scope_identity();";
+
+
+            command.Parameters.Add("@item_title", SqlDbType.VarChar).Value = item.ItemTitle;
+
+            command.Parameters.Add("@item_description", SqlDbType.VarChar).Value = item.ItemDescription;
+
+            command.Parameters.Add("@item_price", SqlDbType.Decimal).Value = item.ItemPrice;
+
+            command.Parameters.Add("@warehouse_id", SqlDbType.Int).Value = item.WarehouseId;
+
+            string itemType = item.ItemType = item_type;
+            command.Parameters.Add("@item_type", SqlDbType.VarChar).Value = itemType;
+
+            return Convert.ToInt32(command.ExecuteScalar());
+        }
 
         public void InsertItemWithTransaction(Item item, ItemType itemType)
         {
@@ -60,36 +82,8 @@ namespace Warehouse.ProgramRepositories
                         {
                             int itemId = InsertItemPart(command, item, $"{itemType}");
                             item.ItemId = itemId;
-                            if (itemType == ItemType.Electronic && item is ElectronicItem electronic)
-                            {
-                                command.Parameters.Add("@item_waranty", SqlDbType.Int).Value = electronic.ItemWarranty;
 
-                                command.Parameters.Add("@item_id", SqlDbType.Int).Value = itemId;
-
-                                command.CommandText = "insert into AllItems.ElectronicItems(item_waranty, item_id) values(@item_waranty, @item_id)";
-                            }
-                            else if (itemType == ItemType.Food && item is FoodProductItem food)
-                            {
-                                command.Parameters.Add("@expiration_date", SqlDbType.DateTime).Value = food.ExpirationDate;
-                                
-                                command.Parameters.Add("@ingredients", SqlDbType.VarChar).Value = food.Ingredients;
-
-                                command.Parameters.Add("@item_id", SqlDbType.Int).Value = food.ItemId;
-
-                                command.CommandText = "insert into AllItems.DairyProducts(expiration_date, ingredients, item_id) values(@expiration_date, @ingredients,  @item_id)";
-                            }
-                            else if (itemType == ItemType.Furniture && item is FurnitureItem furniture)
-                            {
-                                command.Parameters.Add("@item_width", SqlDbType.Int).Value = furniture.FurnitureWidth;
-
-                                command.Parameters.Add("@item_height", SqlDbType.Int).Value = furniture.FurnitureHeight;
-
-                                command.Parameters.Add("@item_depth", SqlDbType.Int).Value = furniture.FurnitureDepth;
-
-                                command.Parameters.Add("@item_id", SqlDbType.Int).Value = furniture.ItemId;
-
-                                command.CommandText = "insert into AllItems.FurnitureItems(item_width, item_height, item_depth, item_id) values(@item_width, @item_height, @item_depth, @item_id)";
-                            }
+                            item.InsertItemData(command);
 
                             command.ExecuteNonQuery();
 
@@ -116,27 +110,6 @@ namespace Warehouse.ProgramRepositories
             }
         }
 
-        public int InsertItemPart(SqlCommand command, Item item, string item_type)
-        {
-             command.CommandText = "insert into AllItems.Items (" +
-                                                  "item_title, item_description, item_price, warehouse_id, item_type)" +
-                                                  "values (@item_title, @item_description, @item_price, @warehouse_id, @item_type); " +
-                                                  "select scope_identity();";
-
-            
-            command.Parameters.Add("@item_title", SqlDbType.VarChar).Value = item.ItemTitle;
-
-            command.Parameters.Add("@item_description", SqlDbType.VarChar).Value = item.ItemDescription;
-
-            command.Parameters.Add("@item_price", SqlDbType.Decimal).Value = item.ItemPrice;
-
-            command.Parameters.Add("@warehouse_id", SqlDbType.Int).Value = item.WarehouseId;
-
-            string itemType = item.ItemType = item_type;
-            command.Parameters.Add("@item_type", SqlDbType.VarChar).Value = itemType;
-
-            return Convert.ToInt32(command.ExecuteScalar());
-        }
 
         
         public void InsertItem(string itemTitle, string itemDescription, int itemPrice, int warehouseID)

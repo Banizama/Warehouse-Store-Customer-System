@@ -67,13 +67,12 @@ namespace Warehouse.ProgramManagers
                 };
                 command.Parameters.Add(user_salt_hash_Parameter);
 
-                User? user = null;
-                user = _userRepository.GetUserByUsername(user_name);
+                User? user = _userRepository.GetUserByUsername(user_name);
                 if (user == null)
                 {
                     command.ExecuteNonQuery();
 
-                    return _userRepository.GetUserByUsername(user_name); ;
+                    return _userRepository.GetUserByUsername(user_name);
                 }
                 else
                 {

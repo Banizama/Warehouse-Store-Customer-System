@@ -42,7 +42,7 @@ namespace Warehouse.ProgramRepositories
             }
             return usersList;
         }
-        public User GetUserByUsername(string user_name)
+        public User? GetUserByUsername(string user_name)
         {
             string selectQuery = "Select user_id, user_name, user_email, user_role, user_password_hash, user_salt_hash, store_id from Users where user_name = @Username and user_name collate Latin1_General_CS_AS = @Username";
             using (SqlConnection connection = _connectionString.CreateConnection())

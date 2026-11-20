@@ -16,13 +16,13 @@ class Program
         IOutput output = new ConsoleOutputManager();
         IDBConnection manager = new ConnectionManager(connectionString, output);
 
-        WarehouseSQL warehouse = new WarehouseSQL(manager, output);
+        ProgramInputManager inputManager = new ProgramInputManager(output);
         ItemSQL item = new ItemSQL(manager, output);
+        ItemCreatorManager itemCreatorManager = new ItemCreatorManager(inputManager, item, output);
+        WarehouseSQL warehouse = new WarehouseSQL(manager, output);
         UserRepository userRepository = new UserRepository(manager, output);
         StoreRepository store = new StoreRepository(manager, output, item);
         AuthManager authManager = new AuthManager(userRepository, manager, output);
-        ProgramInputManager inputManager = new ProgramInputManager(output);
-        ItemCreatorManager itemCreatorManager = new ItemCreatorManager(inputManager, item, output);
         ConsoleMenu consoleMenu = new ConsoleMenu(output, authManager, userRepository, inputManager, store, item, itemCreatorManager);
         var services = new ServiceCollection();
         services.AddTransient<ProgramInputManager>();
@@ -39,8 +39,10 @@ class Program
         }
         catch (Exception ex)
         {
-
+            output.WriteLine($"{ex.GetType()}");
             output.WriteLine($"{ex.Message}");
+            output.WriteLine($"{ex.StackTrace}");
+
 
 
         }

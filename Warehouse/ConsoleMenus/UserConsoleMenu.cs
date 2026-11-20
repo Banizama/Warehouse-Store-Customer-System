@@ -54,13 +54,13 @@ namespace ProgramConsoleMenu
                     switch (optionIndex)
                     {
                         case 0:
-                            _itemCreatorManager.CreateFoodItem();
+                            _itemCreatorManager.ReadFoodItemData();
                             break;
                         case 1:
-                            _itemCreatorManager.CreateElectronicItem();
+                            _itemCreatorManager.ReadElectronicItemData();
                             break;
                         case 2:
-                            _itemCreatorManager.CreateFurnitureItem();
+                            _itemCreatorManager.ReadFurnitureItemData();
                             break;
                     }
                 return null;
