@@ -48,8 +48,8 @@ namespace Warehouse.ProgramRepositories
         public int InsertItemPart(SqlCommand command, Item item, string item_type)
         {
              command.CommandText = "insert into AllItems.Items (" +
-                                   "item_title, item_description, item_price, warehouse_id, item_type)" +
-                                   "values (@item_title, @item_description, @item_price, @warehouse_id, @item_type); " +
+                                   "item_title, item_description, item_price, warehouse_id, item_type, store_id)" +
+                                   "values (@item_title, @item_description, @item_price, @warehouse_id, @item_type, @store_id); " +
                                    "select scope_identity();";
 
 
@@ -63,6 +63,13 @@ namespace Warehouse.ProgramRepositories
 
             string itemType = item.ItemType = item_type;
             command.Parameters.Add("@item_type", SqlDbType.VarChar).Value = itemType;
+
+            if (item.StoreId is null)
+            {
+                command.Parameters.Add("@store_id", SqlDbType.VarChar).Value = DBNull.Value;
+            }
+            else command.Parameters.Add("@store_id", SqlDbType.VarChar).Value = item.StoreId;
+
 
             return Convert.ToInt32(command.ExecuteScalar());
         }

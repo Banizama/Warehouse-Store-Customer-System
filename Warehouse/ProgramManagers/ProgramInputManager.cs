@@ -13,15 +13,17 @@ namespace Warehouse.ProgramManagers
             _output = output;
         }
 
-        public int IntValueInput(string outputMessage)
+        public int IntValueInput(string outputMessage = "")
         {
             while (true)
             {
                 _output.Write($"{outputMessage}");
-                if (int.TryParse(Console.ReadLine(), out int result))
+                string? input = Console.ReadLine();
+                if (int.TryParse(input, out int result))
                 {
                     return result;
                 }
+                else if (input == "") return -1;
                 else _output.WriteLine($"Invalid value, pleae try again");
             }
         }
