@@ -1,5 +1,7 @@
-﻿using System;
+﻿using Microsoft.Data.SqlClient;
+using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text;
@@ -11,6 +13,18 @@ namespace Warehouse.ProgramEntities.Items
     {
         public DateTime ExpirationDate { get; set; }
         public string Ingredients { get; set; }
+
+        public override void InsertItemData(SqlCommand command)
+        {
+            command.Parameters.Add("@expiration_date", SqlDbType.DateTime).Value = this.ExpirationDate;
+
+            command.Parameters.Add("@ingredients", SqlDbType.VarChar).Value = this.Ingredients;
+
+            command.Parameters.Add("@item_id", SqlDbType.Int).Value = this.ItemId;
+
+            command.CommandText = "insert into AllItems.DairyProducts(expiration_date, ingredients, item_id) values(@expiration_date, @ingredients,  @item_id)";
+
+        }
 
         [SetsRequiredMembers]
         public FoodProductItem(string itemTitle, string itemDescription, decimal itemPrice, int warehouseId, DateTime expirationDate, string ingredients) : base(itemTitle, itemDescription, itemPrice, warehouseId)

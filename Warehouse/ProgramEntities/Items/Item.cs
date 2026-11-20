@@ -1,5 +1,7 @@
-﻿using System;
+﻿using Microsoft.Data.SqlClient;
+using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text;
@@ -7,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Warehouse.ProgramEntities.Items
 {
-    public abstract class Item : IComparable<Item>
+    public abstract class Item
     {
 
         public int ItemId { get; set; }
@@ -33,6 +35,9 @@ namespace Warehouse.ProgramEntities.Items
         public int WarehouseId { get; set; }
         public required string ItemType { get; set; }
 
+        public abstract void InsertItemData(SqlCommand command);
+
+
         [SetsRequiredMembers]
         protected Item(string itemTitle, string itemDescription, decimal itemPrice, int warehouseId)
         {
@@ -41,11 +46,6 @@ namespace Warehouse.ProgramEntities.Items
             ItemDescription = itemDescription;
             ItemPrice = itemPrice;
             WarehouseId = warehouseId;
-        }
-
-        public int CompareTo(Item? other)
-        {
-            throw new NotImplementedException();
         }
     }
 

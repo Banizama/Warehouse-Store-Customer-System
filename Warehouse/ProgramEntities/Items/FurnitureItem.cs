@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.Data.SqlClient;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Diagnostics.CodeAnalysis;
@@ -65,7 +66,21 @@ namespace Warehouse.ProgramEntities.Items
                 else _furnitureDepth = value;
             }
         }
+
+        public override void InsertItemData(SqlCommand command)
+        {
+            command.Parameters.Add("@item_width", SqlDbType.Int).Value = this.FurnitureWidth;
+
+            command.Parameters.Add("@item_height", SqlDbType.Int).Value = this.FurnitureHeight;
+
+            command.Parameters.Add("@item_depth", SqlDbType.Int).Value = this.FurnitureDepth;
+
+            command.Parameters.Add("@item_id", SqlDbType.Int).Value = this.ItemId;
+
+            command.CommandText = "insert into AllItems.FurnitureItems(item_width, item_height, item_depth, item_id) values(@item_width, @item_height, @item_depth, @item_id)";
+        }
         [SetsRequiredMembers]
+
         public FurnitureItem(string itemTitle, string itemDescription, decimal itemPrice, int warehouseId, int furnitureWidth, int furnitureLength, int furnitureDepth) 
             : base(itemTitle, itemDescription, itemPrice, warehouseId)
         {

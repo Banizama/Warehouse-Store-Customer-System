@@ -1,5 +1,7 @@
-﻿using System;
+﻿using Microsoft.Data.SqlClient;
+using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text;
@@ -26,8 +28,16 @@ namespace Warehouse.ProgramEntities.Items
                 else _itemWarranty = value;
             }
         }
-        [SetsRequiredMembers]
 
+        public override void InsertItemData(SqlCommand command)
+        {
+            command.Parameters.Add("@item_waranty", SqlDbType.Int).Value = this.ItemWarranty;
+
+            command.Parameters.Add("@item_id", SqlDbType.Int).Value = this.ItemId;
+
+            command.CommandText = "insert into AllItems.ElectronicItems(item_waranty, item_id) values(@item_waranty, @item_id)";
+        }
+        [SetsRequiredMembers]
         public ElectronicItem(string itemTitle, string itemDescription, decimal itemPrice, int warehouseId, int itemWaranty)
                             : base(itemTitle, itemDescription, itemPrice, warehouseId)
         {
