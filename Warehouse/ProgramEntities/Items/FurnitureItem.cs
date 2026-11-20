@@ -81,8 +81,8 @@ namespace Warehouse.ProgramEntities.Items
         }
         [SetsRequiredMembers]
 
-        public FurnitureItem(string itemTitle, string itemDescription, decimal itemPrice, int warehouseId, int furnitureWidth, int furnitureLength, int furnitureDepth) 
-            : base(itemTitle, itemDescription, itemPrice, warehouseId)
+        public FurnitureItem(string itemTitle, string itemDescription, decimal itemPrice, int warehouseId, int furnitureWidth, int furnitureLength, int furnitureDepth, int? storeId) 
+            : base(itemTitle, itemDescription, itemPrice, warehouseId, storeId)
         {
             FurnitureWidth = furnitureWidth;
             FurnitureHeight = furnitureLength;

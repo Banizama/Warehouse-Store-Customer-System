@@ -34,18 +34,20 @@ namespace Warehouse.ProgramEntities.Items
         }
         public int WarehouseId { get; set; }
         public required string ItemType { get; set; }
+        public int? StoreId { get; set; } = null;
 
         public abstract void InsertItemData(SqlCommand command);
 
 
         [SetsRequiredMembers]
-        protected Item(string itemTitle, string itemDescription, decimal itemPrice, int warehouseId)
+        protected Item(string itemTitle, string itemDescription, decimal itemPrice, int warehouseId, int? store_id)
         {
             //ItemId = itemId;
             ItemTitle = itemTitle;
             ItemDescription = itemDescription;
             ItemPrice = itemPrice;
             WarehouseId = warehouseId;
+            StoreId = store_id;
         }
     }
 

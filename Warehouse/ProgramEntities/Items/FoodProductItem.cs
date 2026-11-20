@@ -27,7 +27,7 @@ namespace Warehouse.ProgramEntities.Items
         }
 
         [SetsRequiredMembers]
-        public FoodProductItem(string itemTitle, string itemDescription, decimal itemPrice, int warehouseId, DateTime expirationDate, string ingredients) : base(itemTitle, itemDescription, itemPrice, warehouseId)
+        public FoodProductItem(string itemTitle, string itemDescription, decimal itemPrice, int warehouseId, DateTime expirationDate, string ingredients, int? storeId) : base(itemTitle, itemDescription, itemPrice, warehouseId, storeId)
         {
             ExpirationDate = expirationDate;
             Ingredients = ingredients;

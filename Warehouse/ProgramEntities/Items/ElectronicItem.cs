@@ -38,8 +38,8 @@ namespace Warehouse.ProgramEntities.Items
             command.CommandText = "insert into AllItems.ElectronicItems(item_waranty, item_id) values(@item_waranty, @item_id)";
         }
         [SetsRequiredMembers]
-        public ElectronicItem(string itemTitle, string itemDescription, decimal itemPrice, int warehouseId, int itemWaranty)
-                            : base(itemTitle, itemDescription, itemPrice, warehouseId)
+        public ElectronicItem(string itemTitle, string itemDescription, decimal itemPrice, int warehouseId, int itemWaranty, int? storeId)
+                            : base(itemTitle, itemDescription, itemPrice, warehouseId, storeId)
         {
             ItemWarranty = itemWaranty;
         }
