@@ -1,8 +1,9 @@
 ﻿using System.Globalization;
 using System.Runtime.CompilerServices;
-using Warehouse.Interfaces;
+using WarehouseProgram.Enums;
+using WarehouseProgram.Interfaces;
 
-namespace Warehouse.ProgramManagers
+namespace WarehouseProgram.ProgramManagers
 {
      public class ProgramInputManager
     {
@@ -88,6 +89,22 @@ namespace Warehouse.ProgramManagers
             }
         }
 
+        //private static void MapAction<TEnum>(int optionIndex, out StoreWorkerActionType result) => result = optionIndex switch
+        //{
+        //    0 => StoreWorkerActionType.CreateItems,
+        //    _ => throw new ArgumentException("Invalid action type!")
+        //};
+
+        //private static void MapAction<TEnum>(int optionIndex, out ItemCreationActionType result) => result = optionIndex switch
+        //{
+        //    0 => ItemCreationActionType.CreateFoodItem,
+        //    1 => ItemCreationActionType.CreateElectricItem,
+        //    2 => ItemCreationActionType.CreateFurnitureItem,
+        //    3 => ItemCreationActionType.Exit,
+        //    _ => throw new ArgumentException("Invalid action type!")
+        //};
+
+
         public int ArrowControls(string menuMessage, string[] optionsArray)
         {
             int optionIndex = 0;
@@ -120,6 +137,7 @@ namespace Warehouse.ProgramManagers
                 } while (pressedKey != ConsoleKey.Enter);
             //_message.Write($"{pressedKey} {optionIndex}");
             _output.Clear();
+
             return optionIndex;
         }
     }

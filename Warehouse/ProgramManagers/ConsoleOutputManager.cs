@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Warehouse.Interfaces;
+using WarehouseProgram.Interfaces;
 
 
 
 
-namespace Warehouse.ProgramManagers
+namespace WarehouseProgram.ProgramManagers
 {
     public class ConsoleOutputManager : IColoredConsoleOutput
     {

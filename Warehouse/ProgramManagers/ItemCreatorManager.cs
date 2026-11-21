@@ -1,9 +1,9 @@
-﻿using Warehouse.Enums;
-using Warehouse.Interfaces;
-using Warehouse.ProgramEntities.Items;
-using Warehouse.ProgramRepositories;
+﻿using WarehouseProgram.Enums;
+using WarehouseProgram.Interfaces;
+using WarehouseProgram.ProgramEntities.Items;
+using WarehouseProgram.ProgramRepositories;
 
-namespace Warehouse.ProgramManagers
+namespace WarehouseProgram.ProgramManagers
 {
     public class ItemCreatorManager
     {
@@ -49,6 +49,8 @@ namespace Warehouse.ProgramManagers
             }
 
             _item.InsertItemWithTransaction(new ElectronicItem(item.Item1, item.Item2, item.Item3, item.Item4, warranty, item.Item5), ItemType.Electronic);
+            _output.WriteLine("Type any key to proceed");
+            Console.ReadKey(true);
         }
 
         public void ReadFoodItemData()
@@ -61,6 +63,8 @@ namespace Warehouse.ProgramManagers
 
 
             _item.InsertItemWithTransaction(new FoodProductItem(item.Item1, item.Item2, item.Item3, item.Item4, expirationDate, ingredients, item.Item5), ItemType.Food);
+            _output.WriteLine("Type any key to proceed");
+            Console.ReadKey(true);
         }
 
         public void ReadFurnitureItemData()
@@ -94,9 +98,10 @@ namespace Warehouse.ProgramManagers
                     _output.WriteLine("Depth cannot be less than 0");
                 else break;
             }
-                 _item.InsertItemWithTransaction(new FurnitureItem(item.Item1, item.Item2, item.Item3, item.Item4, width, length, depth, item.Item5), ItemType.Furniture);
+            _item.InsertItemWithTransaction(new FurnitureItem(item.Item1, item.Item2, item.Item3, item.Item4, width, length, depth, item.Item5), ItemType.Furniture);
 
-
+            _output.WriteLine("Type any key to proceed");
+            Console.ReadKey(true);
         }
 
     }

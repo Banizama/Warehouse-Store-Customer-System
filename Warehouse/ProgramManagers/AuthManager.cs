@@ -1,12 +1,12 @@
 ﻿using Microsoft.Data.SqlClient;
-using Warehouse.ProgramRepositories;
+using WarehouseProgram.ProgramRepositories;
 using System.Data;
-using Warehouse.ProgramEntities;
+using WarehouseProgram.ProgramEntities;
 using System.Reflection.Metadata.Ecma335;
-using Warehouse.Interfaces;
+using WarehouseProgram.Interfaces;
 
 
-namespace Warehouse.ProgramManagers
+namespace WarehouseProgram.ProgramManagers
 {
     public class AuthManager
     {
