@@ -1,4 +1,4 @@
-﻿namespace Warehouse.Enums
+﻿namespace WarehouseProgram.Enums
 {
     public enum ConsoleMenusType
     {
