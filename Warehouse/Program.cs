@@ -1,10 +1,10 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using System.Security.Cryptography.X509Certificates;
-using Warehouse.ConsoleMenus;
-using Warehouse.Enums;
-using Warehouse.Interfaces;
-using Warehouse.ProgramManagers;
-using Warehouse.ProgramRepositories;
+using WarehouseProgram.ConsoleMenus;
+using WarehouseProgram.Enums;
+using WarehouseProgram.Interfaces;
+using WarehouseProgram.ProgramManagers;
+using WarehouseProgram.ProgramRepositories;
 
 
 class Program
@@ -19,11 +19,11 @@ class Program
         ProgramInputManager inputManager = new ProgramInputManager(output);
         ItemSQL item = new ItemSQL(manager, output);
         ItemCreatorManager itemCreatorManager = new ItemCreatorManager(inputManager, item, output);
-        WarehouseSQL warehouse = new WarehouseSQL(manager, output);
+        WarehouseRepository warehouse = new WarehouseRepository(manager, output);
         UserRepository userRepository = new UserRepository(manager, output);
         StoreRepository store = new StoreRepository(manager, output, item);
         AuthManager authManager = new AuthManager(userRepository, manager, output);
-        ConsoleMenu consoleMenu = new ConsoleMenu(output, authManager, userRepository, inputManager, store, item, itemCreatorManager);
+        ConsoleMenu consoleMenu = new ConsoleMenu(output, authManager, userRepository, inputManager, store, item, itemCreatorManager, warehouse);
         var services = new ServiceCollection();
         services.AddTransient<ProgramInputManager>();
 

@@ -1,11 +1,11 @@
 ﻿
 
 using System.Xml.Serialization;
-using Warehouse.Enums;
-using Warehouse.Interfaces;
-using Warehouse.ProgramManagers;
+using WarehouseProgram.Enums;
+using WarehouseProgram.Interfaces;
+using WarehouseProgram.ProgramManagers;
 
-namespace Warehouse.ConsoleMenus
+namespace WarehouseProgram.ConsoleMenus
 {
     class StartConsoleMenu : IMenu
     {

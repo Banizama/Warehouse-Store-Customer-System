@@ -1,11 +1,11 @@
 ﻿using ProgramConsoleMenu;
-using Warehouse.Enums;
-using Warehouse.Interfaces;
-using Warehouse.ProgramEntities;
-using Warehouse.ProgramManagers;
-using Warehouse.ProgramRepositories;
+using WarehouseProgram.Enums;
+using WarehouseProgram.Interfaces;
+using WarehouseProgram.ProgramEntities;
+using WarehouseProgram.ProgramManagers;
+using WarehouseProgram.ProgramRepositories;
 
-namespace Warehouse.ConsoleMenus
+namespace WarehouseProgram.ConsoleMenus
 {
     /// <summary>
     /// Base class of all console menus
@@ -19,6 +19,7 @@ namespace Warehouse.ConsoleMenus
         private readonly StoreRepository _storeRepository;
         private readonly ItemSQL _itemSQL;
         private readonly ItemCreatorManager _itemCreatorManager;
+        private readonly WarehouseRepository _warehouseRepository;
         //private readonly IColoredConsoleOutput _coloredConsoleOutput;
 
         /// <summary>
@@ -34,7 +35,7 @@ namespace Warehouse.ConsoleMenus
         /// <param name="userRepository">The userRepository responsible for quering user table data</param>
         /// <param name="inputManager">The inputManager responsible for input</param>
         /// <param name="storeRepository">The storeRepository responsible for quering store table data</param>
-        public ConsoleMenu(IOutput manager,  AuthManager authManager, UserRepository userRepository, ProgramInputManager inputManager, StoreRepository storeRepository, ItemSQL itemSQL, ItemCreatorManager itemCreatorManager)
+        public ConsoleMenu(IOutput manager,  AuthManager authManager, UserRepository userRepository, ProgramInputManager inputManager, StoreRepository storeRepository, ItemSQL itemSQL, ItemCreatorManager itemCreatorManager, WarehouseRepository warehouseRepository)
         {
             _output = manager;
             _authManager = authManager;
@@ -43,6 +44,7 @@ namespace Warehouse.ConsoleMenus
             _storeRepository = storeRepository;
             _itemSQL = itemSQL;
             _itemCreatorManager = itemCreatorManager;
+            _warehouseRepository = warehouseRepository;
         }
         /// <summary>
         /// Initializes new instance of a console menu by given menu type
@@ -64,7 +66,7 @@ namespace Warehouse.ConsoleMenus
                     return new StartConsoleMenu(_output, _authManager, _inputManager, this);
                 case ConsoleMenusType.UserConsoleMenu:
                     if (User is  null) return new LoginConsoleMenu(_output, _authManager, this);
-                    return new UserConsoleMenu(_output, User, _inputManager, this, _storeRepository, _itemSQL, _itemCreatorManager);
+                    return new UserConsoleMenu(_output, User, _inputManager, this, _storeRepository, _itemSQL, _itemCreatorManager, _warehouseRepository);
                 default:
                     return null;
             }

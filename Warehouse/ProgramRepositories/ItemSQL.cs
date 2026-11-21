@@ -1,12 +1,12 @@
 ﻿using Microsoft.Data.SqlClient;
 using System.Data;
 using System.Reflection.PortableExecutable;
-using Warehouse.Enums;
-using Warehouse.Interfaces;
-using Warehouse.ProgramEntities.Items;
-using Warehouse.ProgramManagers;
+using WarehouseProgram.Enums;
+using WarehouseProgram.Interfaces;
+using WarehouseProgram.ProgramEntities.Items;
+using WarehouseProgram.ProgramManagers;
 
-namespace Warehouse.ProgramRepositories
+namespace WarehouseProgram.ProgramRepositories
 {
     public class ItemSQL
     {

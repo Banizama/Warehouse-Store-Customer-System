@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Warehouse.ProgramEntities.Items;
+using WarehouseProgram.ProgramEntities.Items;
 
-namespace Warehouse.ProgramEntities
+namespace WarehouseProgram.ProgramEntities
 {
     public class Store
     {

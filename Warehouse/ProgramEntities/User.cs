@@ -1,6 +1,8 @@
 ﻿
 
-namespace Warehouse.ProgramEntities
+using WarehouseProgram.Enums;
+
+namespace WarehouseProgram.ProgramEntities
 {
     public class User
     {
@@ -9,10 +11,11 @@ namespace Warehouse.ProgramEntities
         public string Email { get; set; }
         public string PasswordHash { get; set; }
         public string PasswordSalt { get; set; }
-        public string Role { get; set; }
+        public UserType Role { get; set; }
         public int? StoreId{ get; set; }
+        public int? WarehouseId { get; set; }
 
-        public User(int id, string username, string email, string passwordHash, string passwordSalt, string role, int? storeId)
+        public User(int id, string username, string email, string passwordHash, string passwordSalt, UserType role, int? storeId, int? warehouseId)
         {
             Id = id;
             Username = username;
@@ -21,6 +24,7 @@ namespace Warehouse.ProgramEntities
             PasswordSalt = passwordSalt;
             Role = role;
             StoreId = storeId;
+            WarehouseId = warehouseId;
         }
     
     }

@@ -1,13 +1,13 @@
 ﻿using Microsoft.Win32;
 using ProgramConsoleMenu;
-using Warehouse.Enums;
-using Warehouse.Interfaces;
-using Warehouse.ProgramEntities;
-using Warehouse.ProgramManagers;
-using Warehouse.ProgramRepositories;
+using WarehouseProgram.Enums;
+using WarehouseProgram.Interfaces;
+using WarehouseProgram.ProgramEntities;
+using WarehouseProgram.ProgramManagers;
+using WarehouseProgram.ProgramRepositories;
 
 
-namespace Warehouse.ConsoleMenus
+namespace WarehouseProgram.ConsoleMenus
 {
     class LoginConsoleMenu : IMenu
     {

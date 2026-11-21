@@ -1,9 +1,9 @@
 ﻿using Microsoft.Data.SqlClient;
-using Warehouse.ProgramEntities;
+using WarehouseProgram.ProgramEntities;
 using System.Data;
-using Warehouse.Interfaces;
+using WarehouseProgram.Interfaces;
 
-namespace Warehouse.ProgramRepositories
+namespace WarehouseProgram.ProgramRepositories
 {
     public class StoreRepository 
     {

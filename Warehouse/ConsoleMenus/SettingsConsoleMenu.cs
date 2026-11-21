@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Warehouse.Interfaces;
-using Warehouse.ProgramEntities;
-using Warehouse.ProgramManagers;
-using Warehouse.ProgramRepositories;
+using WarehouseProgram.Interfaces;
+using WarehouseProgram.ProgramEntities;
+using WarehouseProgram.ProgramManagers;
+using WarehouseProgram.ProgramRepositories;
 
-namespace Warehouse.ConsoleMenus
+namespace WarehouseProgram.ConsoleMenus
 {
     class SettingsConsoleMenu : IMenu
     {

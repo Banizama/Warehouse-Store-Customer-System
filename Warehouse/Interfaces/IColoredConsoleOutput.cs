@@ -1,4 +1,4 @@
-﻿namespace Warehouse.Interfaces
+﻿namespace WarehouseProgram.Interfaces
 {
     public interface IColoredConsoleOutput : IOutput
     {

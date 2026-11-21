@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Warehouse.ProgramEntities.Items
+namespace WarehouseProgram.ProgramEntities.Items
 {
     public class FurnitureItem : Item
     {
