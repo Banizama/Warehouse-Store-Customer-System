@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -25,10 +26,17 @@ namespace WarehouseProgram.ProgramManagers
             return Console.ReadLine();
         }
 
-        public void WriteBadText(string text)
+        public void WriteLineWithColor(string text, ConsoleColor color)
         {
-            Console.ForegroundColor = ConsoleColor.DarkRed;
-            Console.Write($"{text,-20}");
+            Console.ForegroundColor = color;
+            Console.WriteLine($"{text}");
+            Console.ResetColor();
+        }
+
+        public void WriteWithColor(string text, ConsoleColor color)
+        {
+            Console.ForegroundColor = color;
+            Console.Write($"{text}");
             Console.ResetColor();
         }
 

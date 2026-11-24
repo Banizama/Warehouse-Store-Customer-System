@@ -49,7 +49,7 @@ namespace WarehouseProgram.ProgramManagers
         {
             while (true)
             {
-                _output.WriteLine($"{outputMessage}");
+                _output.Write($"{outputMessage}");
                 string? result = Console.ReadLine();
                 if (!string.IsNullOrEmpty(result))
                 {
@@ -63,7 +63,7 @@ namespace WarehouseProgram.ProgramManagers
         {
             while (true)
             {
-                _output.WriteLine($"{outputMessage}");
+                _output.Write($"{outputMessage}");
                 if (decimal.TryParse(Console.ReadLine(), out decimal result))
                 {
                     return result;
@@ -72,7 +72,7 @@ namespace WarehouseProgram.ProgramManagers
             }
         }
 
-        public void WriteOptionList(string[] optionsArray, int optionIndex)
+        private void WriteOptionList(string[] optionsArray, int optionIndex)
         {
             for (int i = 0; i < optionsArray.Length; i++)
             {
