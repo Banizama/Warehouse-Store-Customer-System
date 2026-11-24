@@ -119,48 +119,48 @@ namespace WarehouseProgram.ProgramRepositories
 
 
         
-        public void InsertItem(string itemTitle, string itemDescription, int itemPrice, int warehouseID)
-        {
-            string insertProcedure = "sp_InsertItem";
+        //public void InsertItem(string itemTitle, string itemDescription, int itemPrice, int warehouseID)
+        //{
+        //    string insertProcedure = "sp_InsertItem";
 
-            using (SqlConnection connection = _connection.CreateConnection())
-            {
-                SqlCommand command = new SqlCommand(insertProcedure, connection);
-                command.CommandType = CommandType.StoredProcedure;
+        //    using (SqlConnection connection = _connection.CreateConnection())
+        //    {
+        //        SqlCommand command = new SqlCommand(insertProcedure, connection);
+        //        command.CommandType = CommandType.StoredProcedure;
 
-                SqlParameter itemTitleParameter = new SqlParameter
-                {
-                    ParameterName = "@item_title",
-                    Value = itemTitle
-                };
-                command.Parameters.Add(itemTitleParameter);
+        //        SqlParameter itemTitleParameter = new SqlParameter
+        //        {
+        //            ParameterName = "@item_title",
+        //            Value = itemTitle
+        //        };
+        //        command.Parameters.Add(itemTitleParameter);
 
-                SqlParameter itemDescriptionParameter = new SqlParameter
-                {
-                    ParameterName = "@item_description",
-                    Value = itemDescription
-                };
-                command.Parameters.Add(itemDescriptionParameter);
+        //        SqlParameter itemDescriptionParameter = new SqlParameter
+        //        {
+        //            ParameterName = "@item_description",
+        //            Value = itemDescription
+        //        };
+        //        command.Parameters.Add(itemDescriptionParameter);
 
-                SqlParameter itemPriceParameter = new SqlParameter
-                {
-                    ParameterName = "@item_price",
-                    Value = itemPrice
-                };
-                command.Parameters.Add(itemPriceParameter);
+        //        SqlParameter itemPriceParameter = new SqlParameter
+        //        {
+        //            ParameterName = "@item_price",
+        //            Value = itemPrice
+        //        };
+        //        command.Parameters.Add(itemPriceParameter);
 
              
 
-                SqlParameter warehouseIDParameter = new SqlParameter
-                {
-                    ParameterName = "@warehouse_id",
-                    Value = warehouseID
-                };
-                command.Parameters.Add(warehouseIDParameter);
+        //        SqlParameter warehouseIDParameter = new SqlParameter
+        //        {
+        //            ParameterName = "@warehouse_id",
+        //            Value = warehouseID
+        //        };
+        //        command.Parameters.Add(warehouseIDParameter);
 
-                command.ExecuteNonQuery();
-            }
-        }
+        //        command.ExecuteNonQuery();
+        //    }
+        //}
 
         public void WriteLineItemsTable(SqlDataReader reader)
         {
@@ -180,7 +180,7 @@ namespace WarehouseProgram.ProgramRepositories
                     _output.Write($" {reader.GetInt32(0),-10} |");
                     if (string.IsNullOrEmpty(reader.GetString(1)) && _output is IColoredConsoleOutput coloredConsoleOutput1)
                     {
-                        coloredConsoleOutput1.WriteBadText("No title...");
+                        coloredConsoleOutput1.WriteWithColor("No title...", ConsoleColor.DarkRed);
                     }
                     else { _output.Write($"{reader.GetString(1),-20}"); }
                     _output.Write("  |");
@@ -189,7 +189,7 @@ namespace WarehouseProgram.ProgramRepositories
                     {
                         if (_output is IColoredConsoleOutput coloredConsoleOutput)
                         {
-                            coloredConsoleOutput.WriteBadText("No description...");
+                            coloredConsoleOutput.WriteWithColor("No description...", ConsoleColor.DarkRed);
                         }
 
                     }
