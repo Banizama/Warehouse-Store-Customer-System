@@ -5,6 +5,7 @@ using WarehouseProgram.Enums;
 using WarehouseProgram.Interfaces;
 using WarehouseProgram.ProgramManagers;
 using WarehouseProgram.ProgramRepositories;
+using WarehouseProgram.UsersAction;
 
 
 class Program
@@ -23,7 +24,8 @@ class Program
         UserRepository userRepository = new UserRepository(manager, output);
         StoreRepository store = new StoreRepository(manager, output, item);
         AuthManager authManager = new AuthManager(userRepository, manager, output);
-        ConsoleMenu consoleMenu = new ConsoleMenu(output, authManager, userRepository, inputManager, store, item, itemCreatorManager, warehouse);
+        UserActionCreator actionCreator = new UserActionCreator(itemCreatorManager, warehouse, item, store, output, inputManager, userRepository, authManager);
+        ConsoleMenu consoleMenu = new ConsoleMenu(output, authManager, userRepository, inputManager, store, item, itemCreatorManager, warehouse, actionCreator);
         var services = new ServiceCollection();
         services.AddTransient<ProgramInputManager>();
 

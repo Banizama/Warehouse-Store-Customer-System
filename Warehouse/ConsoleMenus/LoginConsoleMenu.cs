@@ -1,10 +1,7 @@
-﻿using Microsoft.Win32;
-using ProgramConsoleMenu;
-using WarehouseProgram.Enums;
+﻿using WarehouseProgram.Enums;
 using WarehouseProgram.Interfaces;
 using WarehouseProgram.ProgramEntities;
 using WarehouseProgram.ProgramManagers;
-using WarehouseProgram.ProgramRepositories;
 
 
 namespace WarehouseProgram.ConsoleMenus
@@ -63,7 +60,7 @@ namespace WarehouseProgram.ConsoleMenus
                     user = _authManager.VerifyUser(username, password);
                     if (user == null)
                     {
-                        _output.WriteLine("Such user has not been found");
+                        _output.WriteLine("Wrong user or password");
                     }
                     else
                     {

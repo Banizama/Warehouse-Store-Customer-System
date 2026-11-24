@@ -1,15 +1,9 @@
 ﻿using Microsoft.Data.SqlClient;
-using System;
-using System.Collections.Generic;
-using System.Data;
 using System.Diagnostics.CodeAnalysis;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace WarehouseProgram.ProgramEntities.Items
 {
-    public abstract class Item
+    public abstract class Item 
     {
 
         public int ItemId { get; set; }

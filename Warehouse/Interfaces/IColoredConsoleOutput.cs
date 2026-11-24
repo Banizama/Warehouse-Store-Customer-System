@@ -1,7 +1,11 @@
-﻿namespace WarehouseProgram.Interfaces
+﻿using System.Drawing;
+
+namespace WarehouseProgram.Interfaces
 {
     public interface IColoredConsoleOutput : IOutput
     {
-        public void WriteBadText(string text);
+        public void WriteLineWithColor(string text, ConsoleColor color);
+
+        public void WriteWithColor(string text, ConsoleColor color);
     }
 }

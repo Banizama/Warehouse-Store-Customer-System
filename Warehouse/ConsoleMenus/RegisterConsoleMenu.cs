@@ -75,8 +75,8 @@ namespace WarehouseProgram.ConsoleMenus
             {
                 if (_output is IColoredConsoleOutput coloredConsoleOutput)
                 {
-                    coloredConsoleOutput.WriteBadText("Such user already exists");
-                    coloredConsoleOutput.WriteBadText("Press any key to try again");
+                    coloredConsoleOutput.WriteWithColor("Such user already exists", ConsoleColor.DarkRed);
+                    coloredConsoleOutput.WriteWithColor("Press any key to try again", ConsoleColor.DarkRed);
                 }
                 Console.ReadKey(true);
                 return this;
