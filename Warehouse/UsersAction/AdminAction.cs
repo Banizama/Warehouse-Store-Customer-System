@@ -57,7 +57,12 @@ namespace WarehouseProgram.UsersAction
 
             int optionIndex = _inputManager.ArrowControls("==========| Choose user you want to delete |==========", usersArray);
 
-            _userRepository.DeleteUserById(idsArray, optionIndex);
+            bool isDeleted = _userRepository.DeleteUserById(idsArray, optionIndex);
+
+            _output.WriteLine(isDeleted
+                ? "User has been deleted successfully."
+                : "User was not deleted.");
+            Console.ReadKey(true);
         }
 
         private void CreateUser()
