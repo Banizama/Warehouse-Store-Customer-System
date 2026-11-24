@@ -70,6 +70,8 @@ namespace WarehouseProgram.ProgramRepositories
 
             string deleteQuery = "delete from Users where user_id = @user_id";
 
+            bool isDeleted = false;
+
             using (SqlConnection connection = _connection.CreateConnection())
             {
                 using (SqlCommand command = new SqlCommand(deleteQuery, connection))
@@ -79,6 +81,8 @@ namespace WarehouseProgram.ProgramRepositories
                     try
                     {
                         command.ExecuteNonQuery();
+                        isDeleted = true;
+                        return isDeleted;
                     }
                     catch (Exception ex)
                     {

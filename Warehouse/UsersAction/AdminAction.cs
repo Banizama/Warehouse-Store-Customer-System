@@ -55,14 +55,35 @@ namespace WarehouseProgram.UsersAction
             string[] usersArray = users.Values.ToArray();
             int[] idsArray = users.Keys.ToArray();
 
-            int optionIndex = _inputManager.ArrowControls("==========| Choose user you want to delete |==========", usersArray);
+            if (usersArray.Length == 0)
+            {
+                if (_output is IColoredConsoleOutput coloredOutput)
+                {
+                    coloredOutput.Clear();
+                    coloredOutput.WriteLineWithColor("No users to delete in database", ConsoleColor.DarkGray);
+                    coloredOutput.WriteLineWithColor("Press any key to proceed", ConsoleColor.DarkGreen);
+                    Console.ReadKey(true);
+                }
+            }
+            else
+            {
 
-            bool isDeleted = _userRepository.DeleteUserById(idsArray, optionIndex);
+                int optionIndex = _inputManager.ArrowControls("==========| Choose user you want to delete |==========", usersArray);
+            
+                bool isDeleted = _userRepository.DeleteUserById(idsArray, optionIndex);
 
-            _output.WriteLine(isDeleted
-                ? "User has been deleted successfully."
-                : "User was not deleted.");
-            Console.ReadKey(true);
+                if(_output is IColoredConsoleOutput output)
+                {
+                    if (isDeleted)
+                    {
+                        output.WriteLineWithColor("User's been deleted successfully", ConsoleColor.DarkGreen);
+                    }
+                    else
+                    {
+                        output.WriteLineWithColor("Something went wrong, user was not deleted", ConsoleColor.DarkRed);
+                    }
+                }   
+            }
         }
 
         private void CreateUser()
