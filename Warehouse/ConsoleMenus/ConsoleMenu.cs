@@ -19,11 +19,11 @@ namespace WarehouseProgram.ConsoleMenus
         private readonly ProgramInputManager _inputManager;
         private readonly StoreRepository _storeRepository;
         private readonly ItemSQL _itemSQL;
-        private readonly ItemCreatorManager _itemCreatorManager;
+        private readonly ItemManager _itemCreatorManager;
         private readonly WarehouseRepository _warehouseRepository;
         private readonly UserActionCreator _actionCreator;
 
-        public ConsoleMenu(IOutput output, AuthManager authManager, UserRepository userRepository, ProgramInputManager inputManager, StoreRepository storeRepository, ItemSQL itemSQL, ItemCreatorManager itemCreatorManager, WarehouseRepository warehouseRepository, UserActionCreator actionCreator)
+        public ConsoleMenu(IOutput output, AuthManager authManager, UserRepository userRepository, ProgramInputManager inputManager, StoreRepository storeRepository, ItemSQL itemSQL, ItemManager itemCreatorManager, WarehouseRepository warehouseRepository, UserActionCreator actionCreator)
         {
             _output = output;
             _authManager = authManager;

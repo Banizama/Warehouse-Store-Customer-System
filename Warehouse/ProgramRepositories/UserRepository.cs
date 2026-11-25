@@ -176,7 +176,7 @@ namespace WarehouseProgram.ProgramRepositories
 
         public bool IsUserExist(string name)
         {
-            User user = GetUserByUsername(name);
+            User? user = GetUserByUsername(name);
             return user == null ? false : true;
         }
 

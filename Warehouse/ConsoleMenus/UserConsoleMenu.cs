@@ -34,10 +34,12 @@ namespace ProgramConsoleMenu
             _output.WriteLine($"Your personal ID: {_currentUser.Id}");
             _output.WriteLine($"Your username: {_currentUser.Username}");
             _output.WriteLine($"Your e-mail: {_currentUser.Email}");
+            _output.WriteLine("Press any key to proceed");
+            Console.ReadKey(true);
 
             while (true)
             {
-                int optionIndex = _inputManager.ArrowControls("==========| Choose desirable action |==========", ["Admin actions", "Log Out"]);
+                int optionIndex = _inputManager.ArrowControls("==========| Choose desirable action |==========", [$"{_currentUser.Role} actions", "Log Out"]);
                 switch (optionIndex)
                 {
                     case 0:

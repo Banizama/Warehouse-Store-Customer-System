@@ -8,7 +8,7 @@ namespace WarehouseProgram.UsersAction
 {
     public class UserActionCreator
     {
-        private readonly ItemCreatorManager _itemCreatorManager;
+        private readonly ItemManager _itemCreatorManager;
         private readonly WarehouseRepository _warehouseRepository;
         private readonly ItemSQL _item;
         private readonly StoreRepository _storeRepository;
@@ -17,7 +17,7 @@ namespace WarehouseProgram.UsersAction
         private readonly UserRepository _userRepository;
         private readonly AuthManager _authManager;
 
-        public UserActionCreator(ItemCreatorManager itemCreatorManager, WarehouseRepository warehouseRepository, ItemSQL item, StoreRepository storeRepository, IOutput output, ProgramInputManager inputManager, UserRepository userRepository, AuthManager authManager)
+        public UserActionCreator(ItemManager itemCreatorManager, WarehouseRepository warehouseRepository, ItemSQL item, StoreRepository storeRepository, IOutput output, ProgramInputManager inputManager, UserRepository userRepository, AuthManager authManager)
         {
             _itemCreatorManager = itemCreatorManager;
             _warehouseRepository = warehouseRepository;

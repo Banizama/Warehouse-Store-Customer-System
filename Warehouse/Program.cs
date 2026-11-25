@@ -19,7 +19,7 @@ class Program
 
         ProgramInputManager inputManager = new ProgramInputManager(output);
         ItemSQL item = new ItemSQL(manager, output);
-        ItemCreatorManager itemCreatorManager = new ItemCreatorManager(inputManager, item, output);
+        ItemManager itemCreatorManager = new ItemManager(inputManager, item, output);
         WarehouseRepository warehouse = new WarehouseRepository(manager, output);
         UserRepository userRepository = new UserRepository(manager, output);
         StoreRepository store = new StoreRepository(manager, output, item);
