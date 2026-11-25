@@ -52,7 +52,7 @@ namespace WarehouseProgram.UsersAction
         {
             Dictionary<int, string> users = _userRepository.GetAllUsersDict();
 
-            string[] usersArray = users.Values.ToArray();
+            string[] usersArray = users.Values.Append("Leave without deleting" ).ToArray();
             int[] idsArray = users.Keys.ToArray();
 
             if (usersArray.Length == 0)
@@ -68,21 +68,30 @@ namespace WarehouseProgram.UsersAction
             else
             {
 
+
                 int optionIndex = _inputManager.ArrowControls("==========| Choose user you want to delete |==========", usersArray);
             
-                bool isDeleted = _userRepository.DeleteUserById(idsArray, optionIndex);
-
-                if(_output is IColoredConsoleOutput output)
+                if (optionIndex == usersArray.Length - 1)
                 {
-                    if (isDeleted)
+                    return;
+                }
+                else
+                {
+
+                    bool isDeleted = _userRepository.DeleteUserById(idsArray, optionIndex);
+
+                    if(_output is IColoredConsoleOutput output)
                     {
-                        output.WriteLineWithColor("User's been deleted successfully", ConsoleColor.DarkGreen);
-                    }
-                    else
-                    {
-                        output.WriteLineWithColor("Something went wrong, user was not deleted", ConsoleColor.DarkRed);
-                    }
-                }   
+                        if (isDeleted)
+                        {
+                            output.WriteLineWithColor("User's been deleted successfully", ConsoleColor.DarkGreen);
+                        }
+                        else
+                        {
+                            output.WriteLineWithColor("Something went wrong, user was not deleted", ConsoleColor.DarkRed);
+                        }
+                    }   
+                }
             }
         }
 
