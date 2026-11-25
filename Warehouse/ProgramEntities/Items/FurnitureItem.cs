@@ -1,11 +1,6 @@
 ﻿using Microsoft.Data.SqlClient;
-using System;
-using System.Collections.Generic;
 using System.Data;
 using System.Diagnostics.CodeAnalysis;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace WarehouseProgram.ProgramEntities.Items
 {
@@ -79,8 +74,15 @@ namespace WarehouseProgram.ProgramEntities.Items
 
             command.CommandText = "insert into AllItems.FurnitureItems(item_width, item_height, item_depth, item_id) values(@item_width, @item_height, @item_depth, @item_id)";
         }
-        [SetsRequiredMembers]
 
+        public static void DeleteFurnitureItemData(SqlCommand command, int itemId)
+        {
+            command.CommandText = "delete from AllItems.FurnitureItems where item_id = @item_id";
+
+            command.Parameters.Add("@item_id", SqlDbType.Int).Value = itemId;
+        }
+
+        [SetsRequiredMembers]
         public FurnitureItem(string itemTitle, string itemDescription, decimal itemPrice, int warehouseId, int furnitureWidth, int furnitureLength, int furnitureDepth, int? storeId) 
             : base(itemTitle, itemDescription, itemPrice, warehouseId, storeId)
         {

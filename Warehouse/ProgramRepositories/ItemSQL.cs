@@ -1,5 +1,6 @@
 ﻿using Microsoft.Data.SqlClient;
 using System.Data;
+using System.Diagnostics;
 using System.Reflection.PortableExecutable;
 using WarehouseProgram.Enums;
 using WarehouseProgram.Interfaces;
@@ -74,6 +75,13 @@ namespace WarehouseProgram.ProgramRepositories
             return Convert.ToInt32(command.ExecuteScalar());
         }
 
+        public void DeleteItemPart(SqlCommand command, int itemId)
+        {
+            command.Parameters.Add("@item_id", SqlDbType.Int).Value = itemId;
+
+            command.CommandText = "delete from AllItems.Items where item_id = @item_id";
+        }
+
         public void InsertItemWithTransaction(Item item, ItemType itemType)
         {
             using (SqlConnection connection = _connection.CreateConnection())
@@ -116,51 +124,96 @@ namespace WarehouseProgram.ProgramRepositories
                 }
             }
         }
-
-
         
-        //public void InsertItem(string itemTitle, string itemDescription, int itemPrice, int warehouseID)
-        //{
-        //    string insertProcedure = "sp_InsertItem";
+        private string? SelectItemTypeFromDbById(int itemId)
+        {
+            string selectQuery = "select item_type from AllItems.Items where item_id = @item_id";
+            string? itemType = null;
+            using (SqlConnection connection = _connection.CreateConnection())
+            {
+                using (SqlCommand command = new SqlCommand(selectQuery, connection))
+                {
+                    command.Parameters.Add("@item_id", SqlDbType.VarChar).Value = itemId;
 
-        //    using (SqlConnection connection = _connection.CreateConnection())
-        //    {
-        //        SqlCommand command = new SqlCommand(insertProcedure, connection);
-        //        command.CommandType = CommandType.StoredProcedure;
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            itemType = reader.IsDBNull(0) ? "Empty" : reader.GetString(0);
+                        }
+                        else itemType = null;
+                    }
 
-        //        SqlParameter itemTitleParameter = new SqlParameter
-        //        {
-        //            ParameterName = "@item_title",
-        //            Value = itemTitle
-        //        };
-        //        command.Parameters.Add(itemTitleParameter);
+                }
+            }
+            return itemType;
+        }
 
-        //        SqlParameter itemDescriptionParameter = new SqlParameter
-        //        {
-        //            ParameterName = "@item_description",
-        //            Value = itemDescription
-        //        };
-        //        command.Parameters.Add(itemDescriptionParameter);
+        public bool DeleteItemByIdWithTransaction(int itemId)
+        {
+            using (SqlConnection connection = _connection.CreateConnection())
+            {
+                using (SqlTransaction transaction = connection.BeginTransaction())
+                {
+                    using (SqlCommand command = new SqlCommand())
+                    {
+                        command.Transaction = transaction;
+                        command.Connection = connection;
 
-        //        SqlParameter itemPriceParameter = new SqlParameter
-        //        {
-        //            ParameterName = "@item_price",
-        //            Value = itemPrice
-        //        };
-        //        command.Parameters.Add(itemPriceParameter);
+                        bool isSuccess = false;
 
-             
+                        try
+                        {
+                            string? itemType = SelectItemTypeFromDbById(itemId);
+                            if (itemType is not null)
+                            {
+                                if (itemType == $"{ItemType.Electronic}")
+                                {
+                                    ElectronicItem.DeleteElectronicItemData(command, itemId);
+                                }
+                                else if (itemType == $"{ItemType.Food}")
+                                {
+                                    FoodProductItem.DeleteFoodItemData(command, itemId);
+                                }
+                                else if (itemType == $"{ItemType.Electronic}")
+                                {
+                                    FurnitureItem.DeleteFurnitureItemData(command, itemId);
+                                }
+                                else isSuccess = false;
+                            }
+                            else return false;
 
-        //        SqlParameter warehouseIDParameter = new SqlParameter
-        //        {
-        //            ParameterName = "@warehouse_id",
-        //            Value = warehouseID
-        //        };
-        //        command.Parameters.Add(warehouseIDParameter);
+                            DeleteItemPart(command, itemId);
 
-        //        command.ExecuteNonQuery();
-        //    }
-        //}
+                            command.ExecuteNonQuery();
+
+                            transaction.Commit();
+                            isSuccess = true;
+                        }
+                        catch (Exception ex)
+                        {
+                            _output.WriteLine($"Commit exception type {ex.GetType()}");
+                            _output.WriteLine($"Message: {ex.Message} ");
+                            _output.WriteLine(ex.StackTrace);
+                            isSuccess = false;
+
+
+                            try
+                            {
+                                transaction.Rollback();
+                            }
+                            catch (Exception ex2)
+                            {
+                                _output.WriteLine($"Rollback exception type {ex2.GetType()}");
+                                _output.WriteLine($"Message: {ex2.Message}");
+                                _output.WriteLine(ex2.StackTrace);
+                            }
+                        }
+                        return isSuccess;
+                    }
+                }
+            }
+        }
 
         public void WriteLineItemsTable(SqlDataReader reader)
         {
@@ -202,5 +255,8 @@ namespace WarehouseProgram.ProgramRepositories
                 }
             }
         }
+
+       
+
     }
 }

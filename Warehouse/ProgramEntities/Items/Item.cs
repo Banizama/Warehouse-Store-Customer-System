@@ -1,4 +1,5 @@
 ﻿using Microsoft.Data.SqlClient;
+using System.Data;
 using System.Diagnostics.CodeAnalysis;
 
 namespace WarehouseProgram.ProgramEntities.Items
@@ -32,6 +33,7 @@ namespace WarehouseProgram.ProgramEntities.Items
 
         public abstract void InsertItemData(SqlCommand command);
 
+        
 
         [SetsRequiredMembers]
         protected Item(string itemTitle, string itemDescription, decimal itemPrice, int warehouseId, int? store_id)

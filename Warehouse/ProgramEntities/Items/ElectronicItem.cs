@@ -37,6 +37,14 @@ namespace WarehouseProgram.ProgramEntities.Items
 
             command.CommandText = "insert into AllItems.ElectronicItems(item_waranty, item_id) values(@item_waranty, @item_id)";
         }
+
+        public static void DeleteElectronicItemData(SqlCommand command, int itemId)
+        {
+            command.CommandText = "delete from AllItems.ElectronicItems where item_id = @item_id";
+
+            command.Parameters.Add("@item_id", SqlDbType.Int).Value = itemId;
+        }
+
         [SetsRequiredMembers]
         public ElectronicItem(string itemTitle, string itemDescription, decimal itemPrice, int warehouseId, int itemWaranty, int? storeId)
                             : base(itemTitle, itemDescription, itemPrice, warehouseId, storeId)

@@ -5,17 +5,31 @@ using WarehouseProgram.ProgramRepositories;
 
 namespace WarehouseProgram.ProgramManagers
 {
-    public class ItemCreatorManager
+    public class ItemManager
     {
         private readonly ProgramInputManager _inputManager;
         private readonly ItemSQL _item;
         private readonly IOutput _output;
 
-        public ItemCreatorManager(ProgramInputManager inputManager, ItemSQL item, IOutput output)
+        public ItemManager(ProgramInputManager inputManager, ItemSQL item, IOutput output)
         {
             _inputManager = inputManager;
             _item = item;
             _output = output;
+        }
+        //public bool DeleteFoodItemFromDB()
+        //{
+
+        //}
+
+        //public bool DeleteFurnitireItemFromDB()
+        //{
+
+        //}
+
+        public bool DeleteItemFromDB(int itemId)
+        {
+            return _item.DeleteItemByIdWithTransaction(itemId);
         }
 
         private (string, string, decimal, int, int?) ReadItemData()
@@ -35,7 +49,7 @@ namespace WarehouseProgram.ProgramManagers
             return (title, description, price, warehouseId, storeId);
         }
 
-        public void ReadElectronicItemData()
+        public void ReadElectronicItemDataAndInsertIntoDB()
         {
             var item = ReadItemData();
 
@@ -53,7 +67,8 @@ namespace WarehouseProgram.ProgramManagers
             Console.ReadKey(true);
         }
 
-        public void ReadFoodItemData()
+
+        public void ReadFoodItemDataAndInsertIntoDB()
         {
             var item = ReadItemData();
 
@@ -67,7 +82,7 @@ namespace WarehouseProgram.ProgramManagers
             Console.ReadKey(true);
         }
 
-        public void ReadFurnitureItemData()
+        public void ReadFurnitureItemDataAndInsertIntoDB()
         {
             var item = ReadItemData();
 
@@ -103,7 +118,6 @@ namespace WarehouseProgram.ProgramManagers
             _output.WriteLine("Type any key to proceed");
             Console.ReadKey(true);
         }
-
     }
 }
 

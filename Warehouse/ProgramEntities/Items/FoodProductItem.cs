@@ -26,6 +26,13 @@ namespace WarehouseProgram.ProgramEntities.Items
 
         }
 
+        public static void DeleteFoodItemData(SqlCommand command, int itemId)
+        {
+            command.CommandText = "delete from AllItems.DairyProducts where item_id = @item_id";
+
+            command.Parameters.Add("@item_id", SqlDbType.Int).Value = itemId;
+        }
+
         [SetsRequiredMembers]
         public FoodProductItem(string itemTitle, string itemDescription, decimal itemPrice, int warehouseId, DateTime expirationDate, string ingredients, int? storeId) : base(itemTitle, itemDescription, itemPrice, warehouseId, storeId)
         {
