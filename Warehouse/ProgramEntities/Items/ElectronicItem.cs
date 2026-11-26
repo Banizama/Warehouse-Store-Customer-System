@@ -1,11 +1,6 @@
 ﻿using Microsoft.Data.SqlClient;
-using System;
-using System.Collections.Generic;
 using System.Data;
 using System.Diagnostics.CodeAnalysis;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace WarehouseProgram.ProgramEntities.Items
 {
@@ -40,9 +35,22 @@ namespace WarehouseProgram.ProgramEntities.Items
 
         public static void DeleteElectronicItemData(SqlCommand command, int itemId)
         {
+            command.Parameters.Clear();
+
             command.CommandText = "delete from AllItems.ElectronicItems where item_id = @item_id";
 
             command.Parameters.Add("@item_id", SqlDbType.Int).Value = itemId;
+
+            command.ExecuteNonQuery();
+        }
+
+        public override string ToString()
+        {
+            return $"""
+                | {"Id",5} | {"Title",15} | {"Price",10} | {"Warranty",10} | 
+                {new string('-', 53)}
+                | {this.ItemId,5} | {this.ItemTitle,15} | {this.ItemPrice,10} | {ItemWarranty,10} |
+                """;
         }
 
         [SetsRequiredMembers]

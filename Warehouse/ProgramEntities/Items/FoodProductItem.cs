@@ -28,9 +28,22 @@ namespace WarehouseProgram.ProgramEntities.Items
 
         public static void DeleteFoodItemData(SqlCommand command, int itemId)
         {
+            command.Parameters.Clear();
+
             command.CommandText = "delete from AllItems.DairyProducts where item_id = @item_id";
 
             command.Parameters.Add("@item_id", SqlDbType.Int).Value = itemId;
+
+            command.ExecuteNonQuery();
+        }
+
+        public override string ToString()
+        {
+            return $"""
+                | {"Id",5} | {"Title",15} | {"Ingredients",20} | {"Price",10} | {"Expiration Date",20} | 
+                {new string('-', 86)}
+                | {this.ItemId,5} | {this.ItemTitle,15} | {this.Ingredients,20} | {this.ItemPrice,10} | {ExpirationDate,20} |
+                """;
         }
 
         [SetsRequiredMembers]

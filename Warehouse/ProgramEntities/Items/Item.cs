@@ -33,7 +33,7 @@ namespace WarehouseProgram.ProgramEntities.Items
 
         public abstract void InsertItemData(SqlCommand command);
 
-        
+        public abstract override string ToString();
 
         [SetsRequiredMembers]
         protected Item(string itemTitle, string itemDescription, decimal itemPrice, int warehouseId, int? store_id)

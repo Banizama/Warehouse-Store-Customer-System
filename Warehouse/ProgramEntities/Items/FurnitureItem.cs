@@ -77,9 +77,22 @@ namespace WarehouseProgram.ProgramEntities.Items
 
         public static void DeleteFurnitureItemData(SqlCommand command, int itemId)
         {
+            command.Parameters.Clear();
+
             command.CommandText = "delete from AllItems.FurnitureItems where item_id = @item_id";
 
             command.Parameters.Add("@item_id", SqlDbType.Int).Value = itemId;
+
+            command.ExecuteNonQuery();
+        }
+
+        public override string ToString()
+        {
+            return $"""
+                    | {"Id", 5} | {"Title",15} | {"Price",10} | {"Depth",10} | {"Height",10} | {"Width",10} |
+                    {new string('-', 79)}
+                    | {this.ItemId,5} | {this.ItemTitle,15} | {this.ItemPrice,10} | {FurnitureDepth,10} | {FurnitureHeight,10} | {FurnitureWidth,10} |
+                    """;
         }
 
         [SetsRequiredMembers]
