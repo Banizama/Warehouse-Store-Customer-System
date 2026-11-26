@@ -32,6 +32,10 @@ namespace WarehouseProgram.ProgramManagers
             return _item.DeleteItemByIdWithTransaction(itemId);
         }
 
+        public Item? GetItemById(int itemId, ItemType itemType)
+        {
+            return _item.GetItemById(itemId, itemType);
+        }
         private (string, string, decimal, int, int?) ReadItemData()
         {
             string title = _inputManager.StringValueInput("Type title for item: ");

@@ -1,11 +1,11 @@
 ﻿using Microsoft.Data.SqlClient;
+using System.ComponentModel.Design;
 using System.Data;
-using System.Diagnostics;
 using System.Reflection.PortableExecutable;
+using System.Runtime.InteropServices;
 using WarehouseProgram.Enums;
 using WarehouseProgram.Interfaces;
 using WarehouseProgram.ProgramEntities.Items;
-using WarehouseProgram.ProgramManagers;
 
 namespace WarehouseProgram.ProgramRepositories
 {
@@ -77,9 +77,13 @@ namespace WarehouseProgram.ProgramRepositories
 
         public void DeleteItemPart(SqlCommand command, int itemId)
         {
+            command.Parameters.Clear();
+
             command.Parameters.Add("@item_id", SqlDbType.Int).Value = itemId;
 
             command.CommandText = "delete from AllItems.Items where item_id = @item_id";
+
+            command.ExecuteNonQuery();
         }
 
         public void InsertItemWithTransaction(Item item, ItemType itemType)
@@ -125,6 +129,90 @@ namespace WarehouseProgram.ProgramRepositories
             }
         }
         
+        public Item? GetItemById(int itemId, ItemType itemType)
+        {
+            Item? result = null;
+
+            using (SqlConnection connection = _connection.CreateConnection())
+            {
+                using (SqlCommand command = new SqlCommand())
+                {
+                    command.Connection = connection;
+
+                    string selectFurniture = "select * from AllItems.Items i inner join AllItems.FurnitureItems fi on i.item_id = fi.item_id and i.item_id = @item_id";
+
+                    string selectElectronic = "select * from AllItems.Items i inner join AllItems.ElectronicItems ei on i.item_id = ei.item_id and i.item_id = @item_id";
+
+                    string selectFood = "select * from AllItems.Items i inner join AllItems.DairyProducts dp on i.item_id = dp.item_id and i.item_id = @item_id";
+
+                    switch(itemType)
+                    {
+                        case ItemType.Electronic:
+                            command.CommandText = selectElectronic;
+                            break;
+                        case ItemType.Food:
+                            command.CommandText = selectFood;
+                            break;
+                        case ItemType.Furniture:
+                            command.CommandText = selectFurniture;
+                            break;
+                    }
+                    command.Parameters.Add("@item_id", SqlDbType.Int).Value = itemId;
+
+                    result = GetItemByType(itemType, command);
+                }
+            }
+            return result;
+        }
+
+        private Item? GetItemByType(ItemType itemType, SqlCommand command)
+        {
+            Item? result = null;
+            using (SqlDataReader reader = command.ExecuteReader())
+            {
+                if (reader.Read())
+                {
+                    switch (itemType)
+                    {
+                        case ItemType.Electronic:
+                            result = new ElectronicItem(reader.GetString(reader.GetOrdinal("item_title")),
+                                                         reader.GetString(reader.GetOrdinal("item_description")),
+                                                         reader.GetDecimal(reader.GetOrdinal("item_price")),
+                                                         reader.GetInt32(reader.GetOrdinal("warehouse_id")),
+                                                         reader.GetInt32(reader.GetOrdinal("item_waranty")),
+                                                         reader.IsDBNull(reader.GetOrdinal("store_id")) ? null : reader.GetInt32(reader.GetOrdinal("store_id")));
+                            result.ItemId = reader.GetInt32(reader.GetOrdinal("item_id"));
+                            break;
+
+                        case ItemType.Food:
+                            result = new FoodProductItem(reader.GetString(reader.GetOrdinal("item_title")),
+                                                         reader.GetString(reader.GetOrdinal("item_description")),
+                                                         reader.GetDecimal(reader.GetOrdinal("item_price")),
+                                                         reader.GetInt32(reader.GetOrdinal("warehouse_id")),
+                                                         reader.GetDateTime(reader.GetOrdinal("expiration_date")),
+                                                         reader.GetString(reader.GetOrdinal("ingredients")),
+                                                         reader.IsDBNull(reader.GetOrdinal("store_id")) ? null : reader.GetInt32(reader.GetOrdinal("store_id")));
+                            result.ItemId = reader.GetInt32(reader.GetOrdinal("item_id"));
+                            break;
+
+                        case ItemType.Furniture:
+                            result = new FurnitureItem(reader.GetString(reader.GetOrdinal("item_title")),
+                                                       reader.GetString(reader.GetOrdinal("item_description")),
+                                                       reader.GetDecimal(reader.GetOrdinal("item_price")),
+                                                       reader.GetInt32(reader.GetOrdinal("warehouse_id")),
+                                                       reader.GetInt32(reader.GetOrdinal("item_width")),
+                                                       reader.GetInt32(reader.GetOrdinal("item_height")),
+                                                       reader.GetInt32(reader.GetOrdinal("item_depth")),
+                                                       reader.IsDBNull(reader.GetOrdinal("store_id")) ? null : reader.GetInt32(reader.GetOrdinal("store_id")));
+                            result.ItemId = reader.GetInt32(reader.GetOrdinal("item_id"));
+                            break;
+                    }
+                }
+                else result = null;
+            }
+            return result;
+        }
+
         private string? SelectItemTypeFromDbById(int itemId)
         {
             string selectQuery = "select item_type from AllItems.Items where item_id = @item_id";
@@ -175,7 +263,7 @@ namespace WarehouseProgram.ProgramRepositories
                                 {
                                     FoodProductItem.DeleteFoodItemData(command, itemId);
                                 }
-                                else if (itemType == $"{ItemType.Electronic}")
+                                else if (itemType == $"{ItemType.Furniture}")
                                 {
                                     FurnitureItem.DeleteFurnitureItemData(command, itemId);
                                 }
@@ -184,8 +272,6 @@ namespace WarehouseProgram.ProgramRepositories
                             else return false;
 
                             DeleteItemPart(command, itemId);
-
-                            command.ExecuteNonQuery();
 
                             transaction.Commit();
                             isSuccess = true;
@@ -196,7 +282,6 @@ namespace WarehouseProgram.ProgramRepositories
                             _output.WriteLine($"Message: {ex.Message} ");
                             _output.WriteLine(ex.StackTrace);
                             isSuccess = false;
-
 
                             try
                             {
