@@ -213,6 +213,40 @@ namespace WarehouseProgram.ProgramRepositories
             return result;
         }
 
+        public Dictionary<int, (string, string)>GetItemsByStoreId(int storeId)
+        {
+            Dictionary<int, (string, string)> itemsDict = new Dictionary<int, (string, string)();
+
+            string selectItemsQuery = "select item_id, item_title, item_description, item_price, item_type, warehouse_id " +
+                                      "from AllItems.Items " +
+                                      "where store_id = @store_id";
+
+            using var connection = _connection.CreateConnection();
+            using var command = new SqlCommand(selectItemsQuery, connection);
+
+            command.Parameters.Add("@store_id", SqlDbType.Int).Value = storeId;
+
+            using var reader = command.ExecuteReader();
+
+            while (reader.Read())
+            {
+                itemsDict[reader.GetInt32(reader.GetOrdinal("item_id"))] =
+                (
+                    $"""
+                        {reader.GetInt32(reader.GetOrdinal("item_id"))}-
+                        {reader.GetString(reader.GetOrdinal("item_title"))}-
+                        {reader.GetString(reader.GetOrdinal("item_description"))}-
+                        {reader.GetDecimal(reader.GetOrdinal("item_price"))}-
+                        {reader.GetDecimal(reader.GetOrdinal("item_price"))}-
+                        {reader.GetDecimal(reader.GetOrdinal("item_price"))}-
+                        {reader.GetInt32(reader.GetOrdinal("warehouse_id"))}
+                    """, reader.GetString(reader.GetOrdinal("item_type"))
+                );
+            }
+
+            return itemsDict;
+        }
+
         private string? SelectItemTypeFromDbById(int itemId)
         {
             string selectQuery = "select item_type from AllItems.Items where item_id = @item_id";
