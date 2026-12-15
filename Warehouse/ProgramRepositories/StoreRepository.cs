@@ -18,29 +18,33 @@ namespace WarehouseProgram.ProgramRepositories
             _itemRepository = itemRepository;
         }
 
-        public Store? GetStoreByShopId(int storeId)
-        {
-            using (SqlConnection connection = _connection.CreateConnection())
-            {
-                string getStoreQuery = "select store_id, store_name from Stores where store_id = @store_id";
-                using (SqlCommand command = new SqlCommand(getStoreQuery, connection))
-                {
-                    SqlParameter store_idParameter = new SqlParameter()
-                    {
-                        ParameterName = "@store_id",
-                        SqlDbType = SqlDbType.Int,
-                        Value = storeId
-                    };
-                    command.Parameters.Add(store_idParameter);
+        //public Store? GetStoreByStoreId(int? storeId)
+        //{
+        //    using (SqlConnection connection = _connection.CreateConnection())
+        //    {
+        //        string getStoreQuery = "select store_id, store_name from Stores where store_id = @store_id";
+        //        using (SqlCommand command = new SqlCommand(getStoreQuery, connection))
+        //        {
+        //            if (storeId is not null)
+        //            {
+        //                SqlParameter store_idParameter = new SqlParameter()
+        //                {
+        //                    ParameterName = "@store_id",
+        //                    SqlDbType = SqlDbType.Int,
+        //                    Value = storeId
+        //                };
+        //                command.Parameters.Add(store_idParameter);
 
-                    using (SqlDataReader reader = command.ExecuteReader())
-                    {
-                        if (reader.HasRows && reader.Read())    
-                            return new Store(reader.GetInt32(0), reader.GetString(1));
-                        else return null;
-                    }
-                }
-            }
-        }
+        //                using (SqlDataReader reader = command.ExecuteReader())
+        //                {
+        //                    if (reader.HasRows && reader.Read())
+        //                        return new Store(reader.GetInt32(0), reader.GetString(1));
+        //                    else return null;
+        //                }
+        //            }
+        //            else return null;
+        //        }
+        //    }
+        //}
     }
 }

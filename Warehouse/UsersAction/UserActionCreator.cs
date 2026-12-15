@@ -1,6 +1,6 @@
 ﻿using WarehouseProgram.Enums;
 using WarehouseProgram.Interfaces;
-using WarehouseProgram.ProgramEntities;
+using WarehouseProgram.ProgramEntities.Users;
 using WarehouseProgram.ProgramManagers;
 using WarehouseProgram.ProgramRepositories;
 
@@ -15,9 +15,11 @@ namespace WarehouseProgram.UsersAction
         private readonly IOutput _output;
         private readonly ProgramInputManager _inputManager;
         private readonly UserRepository _userRepository;
-        private readonly AuthManager _authManager;
+            
+       
 
-        public UserActionCreator(ItemManager itemCreatorManager, WarehouseRepository warehouseRepository, ItemSQL item, StoreRepository storeRepository, IOutput output, ProgramInputManager inputManager, UserRepository userRepository, AuthManager authManager)
+
+        public UserActionCreator(ItemManager itemCreatorManager, WarehouseRepository warehouseRepository, ItemSQL item, StoreRepository storeRepository, IOutput output, ProgramInputManager inputManager, UserRepository userRepository)
         {
             _itemCreatorManager = itemCreatorManager;
             _warehouseRepository = warehouseRepository;
@@ -26,7 +28,7 @@ namespace WarehouseProgram.UsersAction
             _output = output;
             _inputManager = inputManager;
             _userRepository = userRepository;
-            _authManager = authManager;
+                
         }
 
         public void CreateUserAction(User user)
@@ -38,8 +40,13 @@ namespace WarehouseProgram.UsersAction
             }
             else if (user.Role == UserType.Admin)
             {
-                IRoleAction adminAction = new AdminAction (_output, _inputManager, _userRepository, _authManager);
+                IRoleAction adminAction = new AdminAction (_output, _inputManager, _userRepository);
                 adminAction.RoleAction();
+            }
+            else if (user.Role == UserType.StoreWorker)
+            {
+                IRoleAction storeWorkerAction = new StoreWorkerAction(_itemCreatorManager, _storeRepository, user, _output, _inputManager, _item);
+                storeWorkerAction.RoleAction();
             }
         }
 

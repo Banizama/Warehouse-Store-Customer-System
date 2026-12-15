@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 using WarehouseProgram.ConsoleMenus;
 using WarehouseProgram.Enums;
 using WarehouseProgram.Interfaces;
-using WarehouseProgram.ProgramEntities;
+using WarehouseProgram.ProgramEntities.Users;
 using WarehouseProgram.ProgramManagers;
 using WarehouseProgram.ProgramRepositories;
 
@@ -14,14 +14,14 @@ namespace WarehouseProgram.UsersAction
         private readonly IOutput _output;
         private readonly ProgramInputManager _inputManager;
         private readonly UserRepository _userRepository;
-        private readonly AuthManager _authManager;
+            
 
-        public AdminAction(IOutput output, ProgramInputManager inputManager, UserRepository userRepository, AuthManager authManager)
+        public AdminAction(IOutput output, ProgramInputManager inputManager, UserRepository userRepository)
         {
             _output = output;
             _inputManager = inputManager;
             _userRepository = userRepository;
-            _authManager = authManager;
+                
         }
 
         public void RoleAction()
@@ -50,49 +50,50 @@ namespace WarehouseProgram.UsersAction
 
         private void DeleteUser()
         {
-            Dictionary<int, string> users = _userRepository.GetAllUsersDict();
+            //Dictionary<int, string> users = _userRepository.GetAllUsersDict();
 
-            string[] usersArray = users.Values.Append("Leave without deleting" ).ToArray();
-            int[] idsArray = users.Keys.ToArray();
+            //string[] usersArray = users.Values.Append("Leave without deleting" ).ToArray();
+            //int[] idsArray = users.Keys.ToArray();
 
-            if (usersArray.Length == 0)
-            {
-                if (_output is IColoredConsoleOutput coloredOutput)
-                {
-                    coloredOutput.Clear();
-                    coloredOutput.WriteLineWithColor("No users to delete in database", ConsoleColor.DarkGray);
-                    coloredOutput.WriteLineWithColor("Press any key to proceed", ConsoleColor.DarkGreen);
-                    Console.ReadKey(true);
-                }
-            }
-            else
-            {
+            //if (usersArray.Length == 0)
+            //{
+            //    if (_output is IColoredConsoleOutput coloredOutput)
+            //    {
+            //        coloredOutput.Clear();
+            //        coloredOutput.WriteLineWithColor("No users to delete in database", ConsoleColor.DarkGray);
+            //        coloredOutput.WriteLineWithColor("Press any key to proceed", ConsoleColor.DarkGreen);
+            //        Console.ReadKey(true);
+            //    }
+            //}
+            //else
+            //{
 
 
-                int optionIndex = _inputManager.ArrowControls("==========| Choose user you want to delete |==========", usersArray);
+            //    int optionIndex = _inputManager.ArrowControls("==========| Choose user you want to delete |==========", usersArray);
             
-                if (optionIndex == usersArray.Length - 1)
-                {
-                    return;
-                }
-                else
-                {
+            //    if (optionIndex == usersArray.Length - 1)
+            //    {
+            //        return;
+            //    }
+            //    else
+            //    {
 
-                    bool isDeleted = _userRepository.DeleteUserById(idsArray, optionIndex);
+            //        //bool isDeleted = _userRepository.DeleteUserById(idsArray, optionIndex);
+            //        bool isDeleted = false;
 
-                    if(_output is IColoredConsoleOutput output)
-                    {
-                        if (isDeleted)
-                        {
-                            output.WriteLineWithColor("User's been deleted successfully", ConsoleColor.DarkGreen);
-                        }
-                        else
-                        {
-                            output.WriteLineWithColor("Something went wrong, user was not deleted", ConsoleColor.DarkRed);
-                        }
-                    }   
-                }
-            }
+            //        if(_output is IColoredConsoleOutput output)
+            //        {
+            //            if (isDeleted)
+            //            {
+            //                output.WriteLineWithColor("User's been deleted successfully", ConsoleColor.DarkGreen);
+            //            }
+            //            else
+            //            {
+            //                output.WriteLineWithColor("Something went wrong, user was not deleted", ConsoleColor.DarkRed);
+            //            }
+            //        }   
+            //    }
+            //}
         }
 
         private void CreateUser()
@@ -138,8 +139,8 @@ namespace WarehouseProgram.UsersAction
                 {
                     warehouseId = _inputManager.IntValueInput("Type warehouse id: ");
                 }
-                User? user = _authManager.RegisterUser(name, email, password, userRole, storeId, warehouseId);
-
+                //User? user = _authManager.RegisterUser(name, email, password, userRole, storeId, warehouseId);
+                User? user = null;
                 if (user is null)
                 {
                     if (_output is IColoredConsoleOutput output)

@@ -1,0 +1,46 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <script src="register.js"></script>
+    <title>Penis</title>
+
+    <style>
+        input {
+            /*            display: inline-block;*/
+            /*            width: 100px;
+            padding: 8px;
+            margin: 12px;
+            width: 200px;
+            text-align: left;*/
+        }
+
+        #auth-form {
+            /*            display: block;
+            width: 100%;
+            margin-bottom: 10px;
+            box-sizing: border-box;*/
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 300px; /* щоб інпути не розтягувались на весь екран */
+        }
+    </style>
+</head>
+<body>
+    <div id="auth-form">
+        <!--<label for="username-input">Username: </label>-->
+        <input class="input" type="text" id="username-input" placeholder="Type username" />
+        <h5 id="username-error" style="display: none"></h5>
+        <input class="inputtype=" text" id="email-input" placeholder="Type email" />
+        <h5 id="email-error" style="display: none"></h5>
+        <input class="inputtype=" text" id="password-input" placeholder="Type password" />
+        <h5 id="password-error" style="display: none"></h5>
+        <button type="button" onclick="RegisterUser()">Submin form</button>
+    </div>
+
+    <!--<input type="text" id="UserIdInput" placeholder="Enter user id" />-->
+
+    <h3 id="UserInfo" style="display: none"></h3>
+</body>
+</html>

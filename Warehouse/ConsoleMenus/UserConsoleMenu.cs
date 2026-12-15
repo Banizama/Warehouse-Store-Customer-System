@@ -1,9 +1,9 @@
 ﻿using WarehouseProgram.ConsoleMenus;
 using WarehouseProgram.Interfaces;
-using WarehouseProgram.ProgramEntities;
 using WarehouseProgram.ProgramManagers;
 using WarehouseProgram.UsersAction;
 using WarehouseProgram.Enums;
+using WarehouseProgram.ProgramEntities.Users;
 
 namespace ProgramConsoleMenu
 {

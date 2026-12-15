@@ -40,18 +40,18 @@ namespace WarehouseProgram.ProgramEntities.Items
         public override string ToString()
         {
             return $"""
-                | {"Id",5} | {"Title",15} | {"Ingredients",20} | {"Price",10} | {"Expiration Date",20} | 
-                {new string('-', 86)}
-                | {this.ItemId,5} | {this.ItemTitle,15} | {this.Ingredients,20} | {this.ItemPrice,10} | {ExpirationDate,20} |
+                | {"Id",5} | {"Title",15} | {"Description", 20} | {"Ingredients",20} | {"Price",10} | {"Expiration Date",20} | {"SID", 3} | {"WID", 3} |
+                {new string('-', 121)}
+                | {this.ItemId,5} | {this.ItemTitle,15} | {this.ItemDescription, 20} | {this.Ingredients,20} | {this.ItemPrice,10} | {ExpirationDate,20} | {this.StoreId, 3} | {this.WarehouseId} |
                 """;
         }
 
-        [SetsRequiredMembers]
-        public FoodProductItem(string itemTitle, string itemDescription, decimal itemPrice, int warehouseId, DateTime expirationDate, string ingredients, int? storeId) : base(itemTitle, itemDescription, itemPrice, warehouseId, storeId)
-        {
-            ExpirationDate = expirationDate;
-            Ingredients = ingredients;
-        }
+        //[SetsRequiredMembers]
+        //public FoodProductItem(string itemTitle, string itemDescription, decimal itemPrice, int warehouseId, DateTime expirationDate, string ingredients, int? storeId) : base(itemTitle, itemDescription, itemPrice, warehouseId, storeId)
+        //{
+        //    ExpirationDate = expirationDate;
+        //    Ingredients = ingredients;
+        //}
     }
 }
 

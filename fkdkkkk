@@ -1,0 +1,33 @@
+[33m6a3f4e8[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mStoreWorkerAction[m[33m, [m[1;31morigin/master[m[33m, [m[1;31morigin/WarehouseWorkerActions[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmaster[m[33m, [m[1;32mWarehouseWorkerActions[m[33m)[m added item showing before deleting for checking
+[33m1d49a5b[m done ToString() override and minor changes in DeleteItem method
+[33m117b7b5[m added item deleting
+[33ma5c58cd[m minor changes
+[33m8684ec4[m added leaving DeleteUser() without deleting user
+[33mb39be34[m added no deletable users check
+[33m062bf40[m minor changes
+[33m8c0983e[m AuthManager: moved parameters to UserRepository class ConsoleOutputManager: split colored method into two methods ProgramInputManager: minor changes
+[33m560c02f[m added methods for deleting user and removed unnecessary method from ItemSQL
+[33mcfed4d6[m added message whether user's been deleted or not
+[33mcb11088[m added users' action classes
+[33me888647[m remade user creation
+[33m8f584a9[m minor changes
+[33m5dfecdf[m added ActionTypes
+[33mad7bb61[m added more role cheking
+[33m0e49d4e[m added WarehouseRepository and GetWarehouseById method
+[33m03e7c9e[m added warehouse entity
+[33mc72625d[m added -1 return for IntValueInput method
+[33mcdcb8e7[m added store_id reading
+[33m2f13529[m added store_id value and null checking
+[33mcc79835[m Changed else-if to abstract 'InsertItemData(SqlCommand command)' method
+[33m52a73e1[m Changed methods names and corrected data reading sequence
+[33ma7eeb80[m added abstract 'InsertItemData' method and implemented this method for each child class
+[33mdb7753e[m fixed store_id null cheking and added case-sensitivity for username
+[33m250f260[m changes
+[33mece16e2[m remade item creation switch
+[33m0f09203[m added InsertItemWithTransaction method
+[33mef61fcc[m remake output interface and added coloredOutput
+[33ma53aa7e[m added exceptions handling
+[33m9d2018b[m added Furniture and Food items creation methods
+[33mc510f04[m Added other item types
+[33mbc4c605[m Add project files.
+[33mbedad7e[m Add .gitattributes and .gitignore.

@@ -3,6 +3,7 @@ using WarehouseProgram.Enums;
 using WarehouseProgram.Interfaces;
 using WarehouseProgram.ProgramEntities;
 using WarehouseProgram.ProgramEntities.Items;
+using WarehouseProgram.ProgramEntities.Users;
 using WarehouseProgram.ProgramManagers;
 using WarehouseProgram.ProgramRepositories;
 
@@ -134,7 +135,7 @@ namespace WarehouseProgram.UsersAction
 
         public void RoleAction()
         {
-            Warehouse? warehouse = _user.WarehouseId is int warehouseId ? _warehouseRepository.GetWarehouseById(warehouseId) : null;
+            Warehouse? warehouse = null;
             
             bool flag = true;
 

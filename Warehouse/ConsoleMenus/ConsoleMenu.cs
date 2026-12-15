@@ -1,7 +1,7 @@
 ﻿using ProgramConsoleMenu;
 using WarehouseProgram.Enums;
 using WarehouseProgram.Interfaces;
-using WarehouseProgram.ProgramEntities;
+using WarehouseProgram.ProgramEntities.Users;
 using WarehouseProgram.ProgramManagers;
 using WarehouseProgram.ProgramRepositories;
 using WarehouseProgram.UsersAction;
@@ -14,7 +14,7 @@ namespace WarehouseProgram.ConsoleMenus
     public class ConsoleMenu
     {
         private readonly IOutput _output;
-        private readonly AuthManager _authManager;
+            
         private readonly UserRepository _userRepository;
         private readonly ProgramInputManager _inputManager;
         private readonly StoreRepository _storeRepository;
@@ -23,10 +23,10 @@ namespace WarehouseProgram.ConsoleMenus
         private readonly WarehouseRepository _warehouseRepository;
         private readonly UserActionCreator _actionCreator;
 
-        public ConsoleMenu(IOutput output, AuthManager authManager, UserRepository userRepository, ProgramInputManager inputManager, StoreRepository storeRepository, ItemSQL itemSQL, ItemManager itemCreatorManager, WarehouseRepository warehouseRepository, UserActionCreator actionCreator)
+        public ConsoleMenu(IOutput output,      UserRepository userRepository, ProgramInputManager inputManager, StoreRepository storeRepository, ItemSQL itemSQL, ItemManager itemCreatorManager, WarehouseRepository warehouseRepository, UserActionCreator actionCreator)
         {
             _output = output;
-            _authManager = authManager;
+                
             _userRepository = userRepository;
             _inputManager = inputManager;
             _storeRepository = storeRepository;
@@ -62,16 +62,16 @@ namespace WarehouseProgram.ConsoleMenus
             switch (menusType)
             {
                 case ConsoleMenusType.LoginConsoleMenu:
-                    return new LoginConsoleMenu(_output, _authManager, this);
+                    return new LoginConsoleMenu(_output,      this);
                 case ConsoleMenusType.RegisterConsoleMenu:
-                    return new RegisterConsoleMenu(_output, _authManager, this);
+                    return new RegisterConsoleMenu(_output,      this);
                 case ConsoleMenusType.SettingsConsoleMenu:
-                    if (User is null) return new LoginConsoleMenu(_output, _authManager, this);
+                    if (User is null) return new LoginConsoleMenu(_output,      this);
                     return new SettingsConsoleMenu(User, _output, _userRepository, _inputManager, this);
                 case ConsoleMenusType.StartConsoleMenu:
-                    return new StartConsoleMenu(_output, _authManager, _inputManager, this);
+                    return new StartConsoleMenu(_output,      _inputManager, this);
                 case ConsoleMenusType.UserConsoleMenu:
-                    if (User is  null) return new LoginConsoleMenu(_output, _authManager, this);
+                    if (User is  null) return new LoginConsoleMenu(_output,      this);
                     return new UserConsoleMenu(_output, User, _inputManager, this, _actionCreator);
                 default:
                     return null;

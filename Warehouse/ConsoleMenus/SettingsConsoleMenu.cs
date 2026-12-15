@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using WarehouseProgram.Interfaces;
-using WarehouseProgram.ProgramEntities;
+using WarehouseProgram.ProgramEntities.Users;
 using WarehouseProgram.ProgramManagers;
 using WarehouseProgram.ProgramRepositories;
 

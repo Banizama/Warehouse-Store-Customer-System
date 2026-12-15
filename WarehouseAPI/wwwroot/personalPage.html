@@ -1,0 +1,27 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+    <script src="personalPage.js"></script>
+    <script>
+        const token = localStorage.getItem("jwt_token");
+        if (!token || token == "undefined" || token == "null") { 
+            window.location.href = "login.html";
+        }
+    </script>
+</head>
+<body>
+    <script>
+                window.onload = function () {
+                    PersonalPage();
+                };
+    </script>
+
+    <h2 id="items"></h2>
+    <button type="button" id="items-list" onclick="GetPaginatedItems()">Get all items</button>
+    <button type="button" onclick="Logout()">Log Out</button>
+    <button type="button" style="display: none" id="prev-button" onclick="PrevPage()">Prev</button>
+    <button type="button" style="display: none" id="next-button" onclick="NextPage()">Next</button>
+</body>
+</html>

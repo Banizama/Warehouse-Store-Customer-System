@@ -47,17 +47,17 @@ namespace WarehouseProgram.ProgramEntities.Items
         public override string ToString()
         {
             return $"""
-                | {"Id",5} | {"Title",15} | {"Price",10} | {"Warranty",10} | 
-                {new string('-', 53)}
-                | {this.ItemId,5} | {this.ItemTitle,15} | {this.ItemPrice,10} | {ItemWarranty,10} |
+                | {"Id",5} | {"Title",15} | {"Description", 20} | {"Price",10} | {"Warranty",10} | {"SID",3} | {"WID",3} |
+                {new string('-', 88)}
+                | {this.ItemId,5} | {this.ItemTitle,15} | {this.ItemDescription, 20} | {this.ItemPrice,10} | {ItemWarranty,10} | {this.StoreId,3} | {this.WarehouseId, 3} |
                 """;
         }
 
-        [SetsRequiredMembers]
-        public ElectronicItem(string itemTitle, string itemDescription, decimal itemPrice, int warehouseId, int itemWaranty, int? storeId)
-                            : base(itemTitle, itemDescription, itemPrice, warehouseId, storeId)
-        {
-            ItemWarranty = itemWaranty;
-        }
+        //[SetsRequiredMembers]
+        //public ElectronicItem(string itemTitle, string itemDescription, decimal itemPrice, int warehouseId, int itemWarranty, int? storeId)
+        //                    : base(itemTitle, itemDescription, itemPrice, warehouseId, storeId)
+        //{
+        //    ItemWarranty = itemWarranty;
+        //}
     }
 }
