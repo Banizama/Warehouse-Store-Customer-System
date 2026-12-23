@@ -1,0 +1,10 @@
+﻿@WarehouseAPI_HostAddress = https://localhost:7207
+
+POST {{WarehouseAPI_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  //UserDto
+}
+
+###

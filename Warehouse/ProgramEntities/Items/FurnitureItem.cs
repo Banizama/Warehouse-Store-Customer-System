@@ -89,20 +89,20 @@ namespace WarehouseProgram.ProgramEntities.Items
         public override string ToString()
         {
             return $"""
-                    | {"Id", 5} | {"Title",15} | {"Price",10} | {"Depth",10} | {"Height",10} | {"Width",10} |
-                    {new string('-', 79)}
-                    | {this.ItemId,5} | {this.ItemTitle,15} | {this.ItemPrice,10} | {FurnitureDepth,10} | {FurnitureHeight,10} | {FurnitureWidth,10} |
+                    | {"Id", 5} | {"Title",15} | {"Description", 20} | {"Price",10} | {"Depth",10} | {"Height",10} | {"Width",10} | {"SID",3} | {"WID",3} |
+                    {new string('-', 104)}
+                    | {this.ItemId,5} | {this.ItemTitle,15} | {this.ItemDescription, 20} | {this.ItemPrice,10} | {FurnitureDepth,10} | {FurnitureHeight,10} | {FurnitureWidth,10} | {this.StoreId,3} | {this.WarehouseId} |
                     """;
         }
 
-        [SetsRequiredMembers]
-        public FurnitureItem(string itemTitle, string itemDescription, decimal itemPrice, int warehouseId, int furnitureWidth, int furnitureLength, int furnitureDepth, int? storeId) 
-            : base(itemTitle, itemDescription, itemPrice, warehouseId, storeId)
-        {
-            FurnitureWidth = furnitureWidth;
-            FurnitureHeight = furnitureLength;
-            FurnitureDepth = furnitureDepth;
-        }
+        //[SetsRequiredMembers]
+        //public FurnitureItem(string itemTitle, string itemDescription, decimal itemPrice, int warehouseId, int furnitureWidth, int furnitureHeight, int furnitureDepth, int? storeId) 
+        //    : base(itemTitle, itemDescription, itemPrice, warehouseId, storeId)
+        //{
+        //    FurnitureWidth = furnitureWidth;
+        //    FurnitureHeight = furnitureHeight;
+        //    FurnitureDepth = furnitureDepth;
+        //}
 
     }
 }

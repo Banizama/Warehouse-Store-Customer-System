@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+    <script src="personalPage.js"></script>
+    <script src="addItem.js" defer></script>
+    <script>
+        const token = localStorage.getItem("jwt_token");
+        if (!token || token == "undefined" || token == "null") {
+            window.location.href = "login.html";
+        }
+    </script>
+    <style>
+        .item-form {
+            display: none;
+        }
+
+        input {
+            padding: 5px;
+            margin: 3px;
+        }
+
+        .item-form.block {
+            display: flex;
+            flex-direction: column;
+        }
+        #items-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 12px;
+            padding: 0;
+            list-style: none;
+        }
+        /*        #items-list.is-hidden {
+            display: none;
+        }*/
+    </style>
+</head>
+<body>
+    <script>
+                window.onload = function () {
+                    PersonalPage();
+                };
+    </script>
+
+    <button type="button" onclick="Logout()">Log Out</button>
+    <h1 style="text-align:center">Manage Items through whole warehouse</h1>
+    <button type="button" id="add-item-button"">Add Item</button>
+    <dialog id="item-dialog">
+        <label for="items">Choose item type</label>
+        <select name="items" id="items">
+            <option value="" disabled selected>---</option>
+            <option value="electronic">Electronic</option>
+            <option value="furniture">Furniture</option>
+            <option value="food">Food</option>
+        </select>
+        <form id="electronic-form" class="item-form">
+            <input type="text" name="title" id="title" placeholder="Title" required />
+            <input type="text" name="description" id="description" placeholder="Description" required />
+            <input type="number" name="price" id="price" placeholder="Price" min="1" required />
+            <input type="number" name="warranty" id="warranty" placeholder="Warranty" min="1" required />
+            <button id="submit-item" type="submit">Add Item</button>
+        </form>
+        <form id="furniture-form" class="item-form">
+            <input type="text" id="title" placeholder="Title" required />
+            <input type="text" id="description" placeholder="Description" required />
+            <input type="number" id="price" placeholder="Price" min="1" required />
+            <input type="number" id="height" placeholder="Height" min="1" required />
+            <input type="number" id="depth" placeholder="Depth" min="1" required />
+            <input type="number" id="width" placeholder="Width" min="1" required />
+            <button id="submit-item" type="submit">Add Item</button>
+        </form>
+        <form id="food-form" class="item-form">
+            <input type="text" id="title" placeholder="Title" require />
+            <input type="text" id="description" placeholder="Description" required />
+            <input type="number" id="price" placeholder="Price" min="1" required />
+            <input type="date" id="expiration" required />
+            <input type="text" id="ingredients" placeholder="Ingredients" height="100" required />
+            <button id="submit-item" type="submit">Add Item</button>
+        </form>
+
+    </dialog>
+    <div>
+        <h2>Filter items</h2>
+        <input type="text" id="id-input" placeholder="Type id" />
+        <input type="text" id="minPrice-input" placeholder="Type min price" />
+        <input type="text" id="maxPrice-input" placeholder="Type max price" />
+        <button type="button" onclick="GetPaginatedItems()">Get Items</button>
+    </div>
+    <!--<h2 id="items"></h2>-->
+    <ul id="items-list"></ul>
+    <!--<button type="button"  ">Get items</button>-->
+    <button type="button" style="display: none" id="prev-button" onclick="PrevPage()">Prev</button>
+    <button type="button" style="display: none" id="next-button" onclick="NextPage()">Next</button>
+</body>
+</html>

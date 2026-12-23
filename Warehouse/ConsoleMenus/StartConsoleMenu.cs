@@ -10,14 +10,14 @@ namespace WarehouseProgram.ConsoleMenus
     class StartConsoleMenu : IMenu
     {
         private readonly IOutput _message;
-        private readonly AuthManager _authManager;
+            
         private readonly ProgramInputManager _inputManager;
         private readonly ConsoleMenu _consoleMenu;
 
-        public StartConsoleMenu(IOutput message, AuthManager authManager, ProgramInputManager inputManager, ConsoleMenu consoleMenu)
+        public StartConsoleMenu(IOutput message,      ProgramInputManager inputManager, ConsoleMenu consoleMenu)
         {
             _message = message;
-            _authManager = authManager;
+                
             _inputManager = inputManager;
             _consoleMenu = consoleMenu;
         }

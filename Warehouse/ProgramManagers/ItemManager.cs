@@ -1,4 +1,5 @@
-﻿using WarehouseProgram.Enums;
+﻿using System.CodeDom;
+using WarehouseProgram.Enums;
 using WarehouseProgram.Interfaces;
 using WarehouseProgram.ProgramEntities.Items;
 using WarehouseProgram.ProgramRepositories;
@@ -29,12 +30,14 @@ namespace WarehouseProgram.ProgramManagers
 
         public bool DeleteItemFromDB(int itemId)
         {
-            return _item.DeleteItemByIdWithTransaction(itemId);
+            //return _item.DeleteItemByIdWithTransaction(itemId);
+            return false;
         }
 
         public Item? GetItemById(int itemId, ItemType itemType)
         {
-            return _item.GetItemById(itemId, itemType);
+            //return _item.GetItemById(itemId, itemType);
+            return null;
         }
         private (string, string, decimal, int, int?) ReadItemData()
         {
@@ -66,7 +69,7 @@ namespace WarehouseProgram.ProgramManagers
                 else break;
             }
 
-            _item.InsertItemWithTransaction(new ElectronicItem(item.Item1, item.Item2, item.Item3, item.Item4, warranty, item.Item5), ItemType.Electronic);
+            //_item.InsertItemWithTransaction(new ElectronicItem(item.Item1, item.Item2, item.Item3, item.Item4, warranty, item.Item5), ItemType.Electronic);
             _output.WriteLine("Type any key to proceed");
             Console.ReadKey(true);
         }
@@ -81,7 +84,7 @@ namespace WarehouseProgram.ProgramManagers
             DateTime expirationDate = _inputManager.DateTimeValueInput("Type expiration date(\"yyyy-MM-dd\", \"dd.MM.yyyy\", \"dd/MM/yyyy\"): ");
 
 
-            _item.InsertItemWithTransaction(new FoodProductItem(item.Item1, item.Item2, item.Item3, item.Item4, expirationDate, ingredients, item.Item5), ItemType.Food);
+            //_item.InsertItemWithTransaction(new FoodProductItem(item.Item1, item.Item2, item.Item3, item.Item4, expirationDate, ingredients, item.Item5), ItemType.Food);
             _output.WriteLine("Type any key to proceed");
             Console.ReadKey(true);
         }
@@ -117,7 +120,7 @@ namespace WarehouseProgram.ProgramManagers
                     _output.WriteLine("Depth cannot be less than 0");
                 else break;
             }
-            _item.InsertItemWithTransaction(new FurnitureItem(item.Item1, item.Item2, item.Item3, item.Item4, width, length, depth, item.Item5), ItemType.Furniture);
+            //_item.InsertItemWithTransaction(new FurnitureItem(item.Item1, item.Item2, item.Item3, item.Item4, width, length, depth, item.Item5), ItemType.Furniture);
 
             _output.WriteLine("Type any key to proceed");
             Console.ReadKey(true);

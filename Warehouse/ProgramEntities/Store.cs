@@ -14,10 +14,10 @@ namespace WarehouseProgram.ProgramEntities
 
         public List<Item> storedItems;
         
-        public Store(int shopID, string shopName)
-        {
-            StoreID = shopID;
-            StoreName = shopName;
-        }
+        //public Store(int shopID, string shopName)
+        //{
+        //    StoreID = shopID;
+        //    StoreName = shopName;
+        //}
     }
 }
