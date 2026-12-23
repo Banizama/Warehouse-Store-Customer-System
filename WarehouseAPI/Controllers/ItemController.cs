@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.VisualStudio.TextTemplating;
 using WarehouseAPI.Dtos;
 using WarehouseAPI.Dtos.ItemDtos;
 using WarehouseAPI.Dtos.ItemDtos.ElectronicItemDtos;
@@ -29,6 +31,23 @@ namespace WarehouseAPI.Controllers
             }
             return item;
         }
+
+        [HttpPost("items")]
+        public async Task<ActionResult<Item?>> AddItem(Item item)
+        {
+            try
+            {
+                Item addedItem = await _itemRespository.AddItemAsync(item);
+
+                return Ok(addedItem);
+
+            }
+            catch(Exception ex)
+            {
+                throw;
+            }
+        }
+
 
         [HttpPost("electronic-item")]
         public async Task<ActionResult<ItemResponseDto>> AddElectronicItem(ElectronicItemDto electronicItemDto)
@@ -173,14 +192,33 @@ namespace WarehouseAPI.Controllers
         }
         
         [HttpGet("items")]
-        public async Task<ActionResult> PaginatedItemsPage(int page, int pageSize, int? warehouseId)
+        public async Task<ActionResult> PaginatedItemsPage(int page, int pageSize, int? warehouseId, int? id, int? minPrice, int? maxPrice)
         {
+            if (page < 1) page = 1;
+            if (pageSize < 5) pageSize = 5;
 
             List<Item>? items = null;
-            if(warehouseId is int id)
-                 items = await itemRespository.GetItemsByWarehouseIdAsync(id);
+            if(warehouseId is int itemId)
+                 items = await itemRespository.GetItemsByWarehouseIdAsync(itemId);
+            
             if (items is not null)
             {
+                if (id is int Id)
+                {
+                    //var item = items.FirstOrDefault(item => item.ItemId == Id);
+                    //items = new List<Item>();
+                    ////items.Add(item);
+                    items = items.Where(item => item.ItemId == Id).ToList();
+                }
+                if (minPrice is int minP)
+                {
+                    items = items.Where(item => item.ItemPrice >= minP).ToList();
+                }
+                if (maxPrice is int maxP)
+                {
+                    items = items.Where(item => item.ItemPrice <= maxP).ToList();
+                }
+
                 int totalItems = items.Count;
                 int totalPages = (int)Math.Ceiling((decimal)totalItems / pageSize);
                 return Ok(
@@ -191,7 +229,7 @@ namespace WarehouseAPI.Controllers
                     }
                 );
             }
-            else return BadRequest("huila");
+            else return BadRequest();
         }
     }
 }

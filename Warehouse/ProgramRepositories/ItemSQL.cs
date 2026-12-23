@@ -12,7 +12,7 @@ namespace WarehouseProgram.ProgramRepositories
         public Task<(EntityState, int)> DeleteItemAsync(int id);
         public Task<Item> ChangeItem(Item item);
         public Task<List<Item>> GetItemsListAsync();
-        public Task<Item?> AddItemAsync(Item item);
+        public Task<Item> AddItemAsync(Item item);
     }
 
     public class ItemSQL(AppDbContext context) : IItemRepository
@@ -460,7 +460,7 @@ namespace WarehouseProgram.ProgramRepositories
             return await context.Items.FirstOrDefaultAsync(i => i.ItemId == id);
         }
 
-        public async Task<Item?> AddItemAsync(Item item)
+        public async Task<Item> AddItemAsync(Item item)
         {
             await context.Items.AddAsync(item);
             await context.SaveChangesAsync();

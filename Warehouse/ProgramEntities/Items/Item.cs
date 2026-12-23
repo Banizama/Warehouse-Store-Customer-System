@@ -6,6 +6,7 @@ using WarehouseProgram.ProgramEntities.Users;
 
 namespace WarehouseProgram.ProgramEntities.Items
 {
+    [JsonPolymorphic(TypeDiscriminatorPropertyName = "$type")]
     [JsonDerivedType(typeof(FoodProductItem), typeDiscriminator: "FoodProductItem")]
     [JsonDerivedType(typeof(ElectronicItem), typeDiscriminator: "ElectronicItem")]
     [JsonDerivedType(typeof(FurnitureItem), typeDiscriminator: "FurnitureItem")]
@@ -34,7 +35,7 @@ namespace WarehouseProgram.ProgramEntities.Items
             }
         }
         public int WarehouseId { get; set; }
-        public Warehouse Warehouse { get; set; } = null!;
+        public Warehouse? Warehouse { get; set; } = null;
         public int? StoreId { get; set; } = null;
         public Store? Store { get; set; }
 

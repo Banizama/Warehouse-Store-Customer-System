@@ -92,24 +92,58 @@ async function GetPaginatedItems(page = currentPage) {
         pageSize: pageSize
     });
 
+    var idInput= document.getElementById("id-input").value.trim() ?? "";
+    var minPrice = document.getElementById("minPrice-input").value.trim() ?? "";
+    var maxPrice = document.getElementById("maxPrice-input").value.trim() ?? "";
+
+
     if (currentWarehouseId !== null && currentWarehouseId !== undefined) {
         params.append("warehouseId", currentWarehouseId);
+    }
+    if (Number.isInteger(parseInt(idInput))){
+        params.append("id", idInput);
+    }
+    if (Number.isInteger(parseInt(minPrice))) {
+        params.append("minPrice", minPrice);
+    }
+    if (Number.isInteger(parseInt(maxPrice))) {
+        params.append("maxPrice", maxPrice);
     }
     const url = "https://localhost:7207/api/Item/items?" + params.toString();
     const response = await fetch(url);
     // console.log(response.text());
     const data = await response.json();
-    console.log(data);
+    // console.log(data);
+    // console.log(idInput + " " + minPrice + " " + maxPrice);
+    // console.log(Number.isInteger(parseInt(idInput)));
 
-    var itemsField = document.getElementById("items");
-    itemsField.innerText = "";
+    // var itemsField = document.getElementById("items");
+    // itemsField.innerText = "";
     totalPages = data.totalPages;
-    data.items.forEach((item) => itemsField.innerText += ParseItem(item));
 
-    document.getElementById("prev-button").style.display = "block";
-    document.getElementById("next-button").style.display = "block";
+    var itemsList = document.getElementById("items-list");
+    // itemsList.style.display = "none";
+    itemsList.replaceChildren();
 
-    document.getElementById("items-list").style.display = "none"
+    for (var i = 0; i < data.items.length; i++)
+    {
+        console.log(i);
+        var li = document.createElement("li");
+        var span = document.createElement("span");
+        span.innerText = ParseItem(data.items[i]);
+        li.appendChild(span);
+        itemsList.appendChild(li);
+    }
+    if(currentPage > 1)
+        document.getElementById("prev-button").style.display = "block";
+    else if (currentPage == totalPages)
+        document.getElementById("next-button").style.display = "none";
+    else
+        document.getElementById("next-button").style.display = "block";
+
+    console.log(1);
+    // itemsList.classList.add("is-hidden");
+    // itemsList.style.display = "none"
 
 }
 
