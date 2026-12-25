@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <title></title>
-    <script src="personalPage.js"></script>
+    <script type="module" src="personalPage.js"></script>
     <script src="addItem.js" defer></script>
     <script>
         const token = localStorage.getItem("jwt_token");
@@ -38,13 +38,13 @@
     </style>
 </head>
 <body>
-    <script>
+    <!--<script>
                 window.onload = function () {
-                    PersonalPage();
+                    window.PersonalPage();
                 };
-    </script>
+    </script>-->
 
-    <button type="button" onclick="Logout()">Log Out</button>
+    <button id="logout" type="button"">Log Out</button>
     <h1 style="text-align:center">Manage Items through whole warehouse</h1>
     <button type="button" id="add-item-button"">Add Item</button>
     <dialog id="item-dialog">
@@ -86,12 +86,12 @@
         <input type="text" id="id-input" placeholder="Type id" />
         <input type="text" id="minPrice-input" placeholder="Type min price" />
         <input type="text" id="maxPrice-input" placeholder="Type max price" />
-        <button type="button" onclick="GetPaginatedItems()">Get Items</button>
+        <button id="get-items" type="button" >Get Items</button>
     </div>
     <!--<h2 id="items"></h2>-->
     <ul id="items-list"></ul>
     <!--<button type="button"  ">Get items</button>-->
-    <button type="button" style="display: none" id="prev-button" onclick="PrevPage()">Prev</button>
-    <button type="button" style="display: none" id="next-button" onclick="NextPage()">Next</button>
+    <button type="button" style="display: none" id="prev-button">Prev</button>
+    <button type="button" style="display: none" id="next-button">Next</button>
 </body>
 </html>

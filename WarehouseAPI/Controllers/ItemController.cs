@@ -21,7 +21,7 @@ namespace WarehouseAPI.Controllers
     {
         private readonly IItemRepository _itemRespository = itemRespository;
 
-        [HttpGet("id")]
+        [HttpGet("item/{id}")]
         public async Task<ActionResult<Item>> GetItemAsync(int id)
         {
             var item = await _itemRespository.GetItemByIdAsync(id);
@@ -49,104 +49,7 @@ namespace WarehouseAPI.Controllers
         }
 
 
-        [HttpPost("electronic-item")]
-        public async Task<ActionResult<ItemResponseDto>> AddElectronicItem(ElectronicItemDto electronicItemDto)
-        {
-            try
-            {
-                var item = new ElectronicItem
-                {
-                    ItemTitle = electronicItemDto.Title,
-                    ItemDescription = electronicItemDto.Description,
-                    ItemPrice = electronicItemDto.Price,
-                    ItemType = "Electronic",
-                    WarehouseId = electronicItemDto.WarehouseId,
-                    StoreId = null,
-                    ItemWarranty = electronicItemDto.Warranty,
-                };
-                var result = await _itemRespository.AddItemAsync(item);
-                if (result is not null)
-                {
-                    return Ok(ItemToItemResponseDto(result));
-                }
-                return BadRequest("Ooooops");
-            }
-            catch (DbUpdateException ex)
-            {
-                return NotFound("No warehouse with the given id was found");
-            }
-            catch (Exception ex)
-            {
-                return BadRequest(ex.InnerException?.Message ?? ex.Message);
-            }
-            
-        }
-        [HttpPost("food-item")]
-        public async Task<ActionResult<ItemResponseDto>> AddFoodItem(FoodItemDto foodItemDto)
-        {
-            try
-            {
-                var item = new FoodProductItem
-                {
-                    ItemTitle = foodItemDto.Title,
-                    ItemDescription = foodItemDto.Description,
-                    ItemPrice = foodItemDto.Price,
-                    ItemType = "Food",
-                    WarehouseId = foodItemDto.WarehouseId,
-                    StoreId = null,
-                    Ingredients = foodItemDto.Ingredients,
-                    ExpirationDate = foodItemDto.Expiration
-                };
-                var result = await _itemRespository.AddItemAsync(item);
-                if (result is not null)
-                {
-                    return Ok(ItemToItemResponseDto(result));
-                }
-                return BadRequest("Ooooops");
-            }
-            catch (DbUpdateException)
-            {
-                return NotFound("No warehouse with the given id was found");
-            }
-            catch (Exception ex)
-            {
-                return BadRequest(ex.InnerException?.Message ?? ex.Message);
-            }
-        }
-
-        [HttpPost("furniture-item")]
-        public async Task<ActionResult<ItemResponseDto>> AddFurnitureItem(FurnitureItemDto furnitureItemDto)
-        {
-            try
-            {
-                var item = new FurnitureItem
-                {
-                    ItemTitle = furnitureItemDto.Title,
-                    ItemDescription = furnitureItemDto.Description,
-                    ItemPrice = furnitureItemDto.Price,
-                    ItemType = "Furniture",
-                    WarehouseId = furnitureItemDto.WarehouseId,
-                    StoreId = null,
-                    FurnitureWidth = furnitureItemDto.FurnitureWidth,
-                    FurnitureHeight = furnitureItemDto.FurnitureHeight,
-                    FurnitureDepth = furnitureItemDto.FurnitureDepth
-                };
-                var result = await _itemRespository.AddItemAsync(item);
-                if (result is not null)
-                {
-                    return Ok(ItemToItemResponseDto(result));
-                }
-                return BadRequest("Ooooops");
-            }
-            catch (DbUpdateException ex)
-            {
-                return NotFound("No warehouse with the given id was found");
-            }
-            catch (Exception ex)
-            {
-                return BadRequest(ex.InnerException?.Message ?? ex.Message);
-            }
-        }
+       
 
         [HttpDelete("delete/id")]
         public async Task<ActionResult<ItemDeleteResultDto>> DeleteItemAsync(int id)

@@ -1,4 +1,6 @@
-﻿function tryParseJson(text) {
+﻿
+
+function tryParseJson(text) {
     // if (typeof text !== "string") return text;
     try {
         return JSON.parse(text);
@@ -40,9 +42,9 @@ async function Logout() {
     window.location.href = 'login.html';
 }
 
-function ParseItem(item)
+export function ParseItem(item)
 {
-    if (item.itemType[0] == "E") {
+    if (item.itemType.toLowerCase() == "electronic") {
 
         return new String(
             'ID: '+ item.itemId + '\n' +
@@ -54,7 +56,7 @@ function ParseItem(item)
             '---------------------------------' + '\n'
         )
     }
-    else if (item.itemType[0] == 'D' || item.itemType[1] == 'o') {
+    else if (item.itemType.toLowerCase() == 'food') {
         return new String(
             'ID: ' + item.itemId + '\n' +
             'Title: ' + item.itemTitle + '\n' +
@@ -65,7 +67,7 @@ function ParseItem(item)
             '---------------------------------' + '\n'
         )
     }
-    else if (item.itemType[1] == 'u') {
+    else if (item.itemType.toLowerCase() == 'furniture') {
         return new String(
             'ID: ' + item.itemId + '\n' +
             'Title: ' + item.itemTitle + '\n' +
@@ -79,15 +81,17 @@ function ParseItem(item)
         )
     }
 }
+var linkAndId = new Map();
 let currentPage = 1;
 const pageSize = 10;
 let totalPages;
+
 async function GetPaginatedItems(page = currentPage) {
 
     if (page < 1) page = 1;
     currentPage = page;
 
-    params = new URLSearchParams({
+    var params = new URLSearchParams({
         page: page,
         pageSize: pageSize
     });
@@ -127,11 +131,17 @@ async function GetPaginatedItems(page = currentPage) {
 
     for (var i = 0; i < data.items.length; i++)
     {
-        console.log(i);
+        // console.log(i);
         var li = document.createElement("li");
         var span = document.createElement("span");
+        var link = document.createElement("a");
+        link.href = `itemPage.html?id=${data.items[i].itemId}`;
         span.innerText = ParseItem(data.items[i]);
-        li.appendChild(span);
+        // console.log(span);
+        link.appendChild(span);
+        localStorage.setItem(link, data.items[i].itemId);
+        // console.log(data.items[i].itemId);
+        li.appendChild(link);
         itemsList.appendChild(li);
     }
     if(currentPage > 1)
@@ -140,13 +150,44 @@ async function GetPaginatedItems(page = currentPage) {
         document.getElementById("next-button").style.display = "none";
     else
         document.getElementById("next-button").style.display = "block";
-
-    console.log(1);
     // itemsList.classList.add("is-hidden");
     // itemsList.style.display = "none"
 
 }
 
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", PersonalPage);
+} else {
+    PersonalPage();
+}
+
+const logout = document.getElementById("logout");
+if (logout) {
+    logout.addEventListener("click", () => {
+        Logout();
+    });
+}
+
+const getItems = document.getElementById("get-items");
+if (getItems) {
+    getItems.addEventListener("click", () => {
+        GetPaginatedItems();
+    });
+}
+
+const prevButton = document.getElementById("prev-button");
+if (prevButton) {
+    prevButton.addEventListener("click", () => {
+        PrevPage();
+    });
+}
+
+const nextButton = document.getElementById("next-button");
+if (nextButton) {
+    nextButton.addEventListener("click", () => {
+        NextPage();
+    });
+}
 function PrevPage()
 {
     if(currentPage > 1)
@@ -158,3 +199,17 @@ function NextPage()
     if(currentPage < totalPages)
         GetPaginatedItems(currentPage + 1);
 }
+
+
+function detectLinkClick() {
+    document.addEventListener("click", (event) => {
+        
+        var link = event.target.closest("a");
+        localStorage.setItem("item-link", link);
+    });
+}
+// detectLinkClick();
+
+// window.addEventListener("pagehide", (event) => {
+//     detectLinkClick();
+// });
